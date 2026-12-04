@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { siteConfig } from "@/data/site";
 import type { Project } from "@/data/site";
@@ -189,15 +189,27 @@ function ModalContent({
             ))}
           </ul>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
-          >
-            Quiero este proyecto
-            <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold text-foreground transition hover:bg-secondary sm:w-auto"
+            >
+              Visitar sitio
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
+            >
+              Quiero este proyecto
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>
