@@ -38,6 +38,8 @@ export const navigation = [
 export type Project = {
   slug: string;
   title: string;
+  url: string;
+  featured?: boolean;
   category: string;
   label: string;
   summary: string;
@@ -50,192 +52,168 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "arqstudio",
-    title: "ArqStudio",
-    category: "Landing page · Arquitectura",
-    label: "Sitio web",
+    slug: "rossotti-arquitectura",
+    title: "Emiliano Gabriel Rossotti",
+    url: "https://rossottiarquitectura.com.ar/",
+    featured: true,
+    category: "Sitio web · Arquitectura y BIM",
+    label: "Sitio profesional",
     summary:
-      "Landing page pensada para captar clientes y mostrar proyectos y servicios de un estudio de arquitectura.",
+      "Sitio profesional para un arquitecto y asesor BIM, con visor 3D de proyectos y panel de autogestión.",
     description:
-      "Landing page con enfoque en arquitectura, pensada para captar clientes y mostrar los proyectos y servicios del estudio con una estética editorial, sobria y profesional.",
+      "Sitio web profesional para Emiliano Gabriel Rossotti, arquitecto y asesor BIM. Incluye un visor 3D para recorrer sus proyectos y un panel administrativo para que él mismo cargue y actualice su portfolio.",
     highlights: [
-      "Enfoque en captación de clientes",
-      "Vitrina de proyectos y servicios",
-      "Identidad visual editorial",
-    ],
-    images: [
-      "/projects/arqstudio/home.png",
-      "/projects/arqstudio/servicios.png",
-      "/projects/arqstudio/contacto.png",
-    ],
-    tint: "from-[#2d2622] via-[#171514] to-[#0d0c0b]",
-    whatsappName: "ArqStudio",
-  },
-  {
-    slug: "bim-3d-5d",
-    title: "Arquitectura BIM 3D y 5D",
-    category: "Sitio web · Panel administrativo",
-    label: "Portfolio interactivo",
-    summary:
-      "Sitio web profesional con panel administrativo para un cliente arquitecto, con visor 3D de proyectos y propiedades.",
-    description:
-      "Caso de un cliente arquitecto: sitio web profesional con panel administrativo donde se muestran sus proyectos y propiedades con un visor y recorrido en 3D, además de funciones especiales a medida. Un portfolio interactivo pensado para destacar el trabajo técnico del estudio.",
-    highlights: [
-      "Panel administrativo a medida",
-      "Visor y recorrido 3D de proyectos",
-      "Portfolio interactivo",
+      "Visor 3D de proyectos",
+      "Panel de autogestión",
+      "Portfolio BIM",
     ],
     images: [
       "/projects/bim-3d-5d/escritorio.jpg",
       "/projects/bim-3d-5d/monitor.jpg",
     ],
     tint: "from-[#3a2230] via-[#241620] to-[#120a0f]",
-    whatsappName: "Arquitectura BIM 3D y 5D",
+    whatsappName: "el sitio de Rossotti Arquitectura",
   },
   {
-    slug: "landing-arquitecta",
-    title: "Landing · Arquitecta",
-    category: "Landing page · Arquitectura",
+    slug: "taller-dior",
+    title: "Diorella Fortunati",
+    url: "https://tallerdior.com/",
+    featured: true,
+    category: "Landing page · Arquitectura y paisaje",
     label: "Landing page",
     summary:
-      "Landing page básica enfocada en una arquitecta: servicios, trayectoria y propiedades destacadas.",
+      "Landing page para un taller de arquitectura y paisaje, con una estética cuidada que pone el foco en sus proyectos.",
     description:
-      "Landing page básica enfocada en los servicios de una arquitecta, pensada para captar clientes y mostrar su trayectoria y sus propiedades destacadas de forma simple y directa.",
+      "Landing page para Diorella Fortunati, taller de arquitectura y paisaje. Presenta su enfoque, sus servicios y sus proyectos con un diseño editorial y sereno, pensado para que nuevos clientes la contacten.",
     highlights: [
-      "Enfoque en captación de clientes",
-      "Trayectoria profesional",
-      "Propiedades destacadas",
+      "Diseño editorial",
+      "Vitrina de proyectos",
+      "Enfoque en contacto",
     ],
-    images: [
-      "/projects/landing-arquitecta/hero.jpg",
-      "/projects/landing-arquitecta/home.jpg",
-      "/projects/landing-arquitecta/contacto.jpg",
-    ],
-    tint: "from-[#2a2a2a] via-[#171717] to-[#0a0a0a]",
-    whatsappName: "esta landing de arquitectura",
+    images: [],
+    tint: "from-[#2b2a1f] via-[#191812] to-[#0c0c08]",
+    whatsappName: "la landing de Taller Dior",
   },
   {
-    slug: "portal-comunicativo",
-    title: "Portal comunicativo",
+    slug: "terromadas",
+    title: "Terromadas",
+    url: "https://terromadasviajes.com/",
+    featured: true,
+    category: "Sitio web · Viajes y turismo",
+    label: "Sitio con panel",
+    summary:
+      "Sitio web propio para una agencia de viajes, con panel de administración para cargar sus paquetes.",
+    description:
+      "Sitio web para Terromadas, agencia de viajes y turismo. Funciona junto a la plataforma de reservas que ya usaba la agencia y suma un panel de administración para que ella misma publique y actualice sus paquetes.",
+    highlights: [
+      "Panel para cargar paquetes",
+      "Identidad propia de la agencia",
+      "Consultas directas",
+    ],
+    images: [],
+    tint: "from-[#1f2b24] via-[#131a16] to-[#080c0a]",
+    whatsappName: "el sitio de Terromadas",
+  },
+  {
+    slug: "nuevas-formas-de",
+    title: "Nuevas Formas De...",
+    url: "https://www.nuevasformasde.com.ar/",
     category: "Landing page · Contenido",
     label: "Panel de contenido",
     summary:
-      "Landing page para un proyecto comunicativo con entrevistas y panel administrativo para autogestionar el contenido.",
+      "Landing page para un proyecto comunicativo con entrevistas que el cliente actualiza por su cuenta.",
     description:
-      "Landing page para un proyecto comunicativo, donde se muestran entrevistas. Incluye un panel administrativo personalizado para que el propio cliente pueda autogestionar el contenido de la página sin depender de un desarrollador.",
+      "Landing page para Nuevas Formas De..., un proyecto comunicativo de Emiliano Gabriel Rossotti donde se publican entrevistas. El contenido se autogestiona, así que el cliente suma entrevistas nuevas sin depender de un desarrollador.",
     highlights: [
       "Sección de entrevistas",
-      "Panel administrativo a medida",
-      "Autogestión de contenido",
+      "Contenido autogestionable",
+      "Diseño editorial",
     ],
     images: [
       "/projects/portal-comunicativo/sofa.jpg",
       "/projects/portal-comunicativo/laptop.jpg",
     ],
     tint: "from-[#262626] via-[#151515] to-[#0a0a0a]",
-    whatsappName: "este proyecto comunicativo",
+    whatsappName: "Nuevas Formas De",
   },
   {
-    slug: "norte-logistica",
-    title: "Norte Logística",
-    category: "Landing page · Logística",
+    slug: "nativa-interiores",
+    title: "Nativa Interiores",
+    url: "https://interiores-studio.vercel.app/",
+    category: "Landing page · Diseño de interiores",
     label: "Landing page",
     summary:
-      "Landing page para una empresa de transporte y logística, enfocada en cotizaciones de envío.",
+      "Landing page para un estudio de diseño de interiores, pensada para mostrar ambientes y captar consultas.",
     description:
-      "Landing page para una empresa de logística, con un mensaje claro, identidad visual fuerte y llamadas a la acción pensadas para que los clientes coticen su envío.",
+      "Landing page para Nativa Interiores, estudio de diseño de interiores. Muestra el estilo del estudio, sus servicios y sus ambientes, con llamadas a la acción para pedir una consulta.",
     highlights: [
-      "Enfoque en cotización de envíos",
-      "Identidad visual propia",
+      "Galería de ambientes",
+      "Servicios del estudio",
+      "Enfoque en consultas",
+    ],
+    images: [],
+    tint: "from-[#33281e] via-[#1f1812] to-[#0f0b08]",
+    whatsappName: "Nativa Interiores",
+  },
+  {
+    slug: "alba-hotel",
+    title: "Alba Hotel & Spa",
+    url: "https://hotel-web-one-woad.vercel.app/",
+    category: "Sitio web · Hotelería",
+    label: "Sitio web",
+    summary:
+      "Sitio web para un hotel y spa frente al mar, pensado para transmitir la experiencia y generar reservas.",
+    description:
+      "Sitio web para Alba Hotel & Spa, un refugio frente al mar. Presenta habitaciones, spa y servicios con una estética cálida y luminosa, orientada a que el visitante reserve.",
+    highlights: [
+      "Habitaciones y spa",
+      "Estética cálida y luminosa",
+      "Enfoque en reservas",
+    ],
+    images: [],
+    tint: "from-[#1e2a33] via-[#121a20] to-[#080c10]",
+    whatsappName: "Alba Hotel & Spa",
+  },
+  {
+    slug: "balance-contadores",
+    title: "Balance",
+    url: "https://balance-contadores-landing.vercel.app/",
+    category: "Landing page · Estudio contable",
+    label: "Landing page",
+    summary:
+      "Landing page para un estudio contable, clara y confiable, enfocada en que el cliente pida asesoramiento.",
+    description:
+      "Landing page para Balance, estudio contable. Explica sus servicios de forma simple, transmite confianza y lleva al visitante a pedir asesoramiento.",
+    highlights: [
+      "Servicios explicados simple",
+      "Imagen confiable",
       "Llamadas a la acción claras",
     ],
-    images: ["/projects/norte-logistica/home.jpg"],
-    tint: "from-[#3a2418] via-[#21150e] to-[#100a06]",
-    whatsappName: "Norte Logística",
+    images: [],
+    tint: "from-[#222a2a] via-[#141818] to-[#0a0c0c]",
+    whatsappName: "Balance, el estudio contable",
   },
   {
-    slug: "turnia",
-    title: "Turnia · Agenda digital",
-    category: "Aplicación web · Reservas",
-    label: "Agenda online",
-    summary:
-      "Agenda digital para reservar reuniones online: el cliente elige fecha y horario y la reserva queda registrada al instante.",
-    description:
-      "Agenda digital para organizar turnos y reuniones online sin mensajes de ida y vuelta. El cliente elige fecha y horario, completa sus datos y la reserva queda registrada al instante, con disponibilidad siempre actualizada.",
-    highlights: [
-      "Reservas online en un solo lugar",
-      "Datos de contacto organizados",
-      "Disponibilidad actualizada",
-    ],
-    images: [
-      "/projects/turnia/portada.jpg",
-      "/projects/turnia/calendario.jpg",
-      "/projects/turnia/agenda.jpg",
-      "/projects/turnia/reserva.jpg",
-      "/projects/turnia/laptop.jpg",
-    ],
-    tint: "from-[#3a2218] via-[#22140e] to-[#100a06]",
-    whatsappName: "Turnia, la agenda digital",
-  },
-  {
-    slug: "nucleo-pilates",
-    title: "Estudio Núcleo Pilates",
-    category: "Landing page · Salud y bienestar",
+    slug: "surf-trips",
+    title: "Surf Trips",
+    url: "https://surftrips-green.vercel.app/",
+    category: "Landing page · Viajes de surf",
     label: "Landing page",
     summary:
-      "Landing page para un estudio de pilates, pensada para presentar clases y convertir visitas en reservas.",
+      "Landing page para viajes de surf, con destinos y formulario de consulta.",
     description:
-      "Landing page para un estudio de pilates, diseñada para presentar sus clases, generar confianza y convertir visitas en reservas reales.",
+      "Landing page para Surf Trips, viajes de surf. Muestra los destinos disponibles y suma un formulario para que los interesados consulten por su próximo viaje.",
     highlights: [
-      "Presentación de clases",
-      "Enfoque en conversión a reserva",
-      "Diseño cálido y profesional",
+      "Destinos de surf",
+      "Formulario de consulta",
+      "Estética playera",
     ],
     images: [
-      "/projects/nucleo-pilates/home.png",
-      "/projects/nucleo-pilates/inicio.jpg",
-      "/projects/nucleo-pilates/recordatorio.jpg",
+      "/projects/surf-trips/inicio.jpg",
+      "/projects/surf-trips/destinos.jpg",
+      "/projects/surf-trips/formulario.jpg",
     ],
-    tint: "from-[#332318] via-[#20160e] to-[#0f0a06]",
-    whatsappName: "Estudio Núcleo Pilates",
-  },
-  {
-    slug: "la-piccola",
-    title: "La Piccola",
-    category: "Aplicación móvil · Gastronomía",
-    label: "App móvil",
-    summary:
-      "App móvil de gestión de un restaurante, con acceso por perfiles y escaneo de QR.",
-    description:
-      "Aplicación móvil para gestionar la experiencia de un restaurante, con acceso mediante distintos perfiles de usuario, escaneo de QR y otras funcionalidades a medida del negocio.",
-    highlights: [
-      "Acceso con distintos perfiles",
-      "Escaneo de QR",
-      "Identidad visual propia",
-    ],
-    images: [
-      "/projects/la-piccola/inicio-registro1.png",
-      "/projects/la-piccola/branding.png",
-    ],
-    tint: "from-[#33241a] via-[#1f150f] to-[#100b07]",
-    whatsappName: "La Piccola",
-  },
-  {
-    slug: "pipi-balloons",
-    title: "Pipi Balloons",
-    category: "Marca y sitio web · Eventos",
-    label: "Marca y sitio",
-    summary:
-      "Identidad de marca y sitio web con catálogo para una empresa de decoración con globos.",
-    description:
-      "Identidad de marca y sitio web con catálogo para una empresa de decoración con globos, con un lenguaje visual lúdico y una vitrina de productos clara.",
-    highlights: [
-      "Identidad de marca",
-      "Catálogo de productos",
-      "Lenguaje visual lúdico",
-    ],
-    images: ["/projects/pipi-balloons/home.png"],
-    tint: "from-[#2a2033] via-[#181120] to-[#0c0810]",
-    whatsappName: "Pipi Balloons",
+    tint: "from-[#1b2c33] via-[#111b20] to-[#080d10]",
+    whatsappName: "Surf Trips",
   },
 ];
