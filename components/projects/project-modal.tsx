@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { siteConfig } from "@/data/site";
 import type { Project } from "@/data/site";
@@ -107,14 +107,24 @@ function ModalContent({
           className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-gradient-to-br sm:aspect-[16/8] ${project.tint}`}
         >
           {slideCount > 0 ? (
-            <Image
-              src={project.images[slide]}
-              alt={`Captura de ${project.title}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover object-top"
-              priority
-            />
+            <>
+              <Image
+                src={project.images[slide]}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="scale-110 object-cover opacity-70 blur-2xl"
+              />
+              <Image
+                src={project.images[slide]}
+                alt={`Captura de ${project.title}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-contain"
+                priority
+              />
+            </>
           ) : (
             <div className="flex h-full w-full items-center justify-center">
               <span
@@ -189,15 +199,27 @@ function ModalContent({
             ))}
           </ul>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
-          >
-            Quiero este proyecto
-            <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold text-foreground transition hover:bg-secondary sm:w-auto"
+            >
+              Visitar sitio
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
+            >
+              Quiero este proyecto
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>

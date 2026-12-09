@@ -3,23 +3,18 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
 import { ProjectModal } from "@/components/projects/project-modal";
 import { projects as allProjects, type Project } from "@/data/site";
 
-const FEATURED_SLUGS = [
-  "bim-3d-5d",
-  "landing-arquitecta",
-  "portal-comunicativo",
-  "norte-logistica",
+// Destacados primero, después el resto en el orden de data/site.ts.
+const projects = [
+  ...allProjects.filter((project) => project.featured),
+  ...allProjects.filter((project) => !project.featured),
 ];
-
-const projects = FEATURED_SLUGS.flatMap((slug) =>
-  allProjects.filter((project) => project.slug === slug),
-);
 
 const CARD_WIDTH = 230;
 const CARD_HEIGHT = 330;
@@ -86,10 +81,11 @@ export function Projects() {
                 className="mt-5 max-w-xl"
               >
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#fff1b5]">
+                  {active.featured ? "Destacado · " : ""}
                   {active.category}
                 </p>
 
-                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl">
+                <h2 className="mt-3 font-display text-3xl text-white sm:text-4xl lg:text-5xl">
                   {active.title}
                 </h2>
 
@@ -118,6 +114,16 @@ export function Projects() {
               >
                 Ver proyecto
               </button>
+
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+              >
+                Visitar sitio
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
 
               <a
                 href="/agendar"
