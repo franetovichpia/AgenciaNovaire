@@ -85,7 +85,7 @@ export function Projects() {
                   {active.category}
                 </p>
 
-                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl">
+                <h2 className="mt-3 font-display text-3xl text-white sm:text-4xl lg:text-5xl">
                   {active.title}
                 </h2>
 
