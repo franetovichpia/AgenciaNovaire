@@ -107,14 +107,24 @@ function ModalContent({
           className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-gradient-to-br sm:aspect-[16/8] ${project.tint}`}
         >
           {slideCount > 0 ? (
-            <Image
-              src={project.images[slide]}
-              alt={`Captura de ${project.title}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover object-top"
-              priority
-            />
+            <>
+              <Image
+                src={project.images[slide]}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="scale-110 object-cover opacity-70 blur-2xl"
+              />
+              <Image
+                src={project.images[slide]}
+                alt={`Captura de ${project.title}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-contain"
+                priority
+              />
+            </>
           ) : (
             <div className="flex h-full w-full items-center justify-center">
               <span

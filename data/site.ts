@@ -86,11 +86,14 @@ export const projects: Project[] = [
     description:
       "Landing page para Diorella Fortunati, taller de arquitectura y paisaje. Presenta su enfoque, sus servicios y sus proyectos con un diseño editorial y sereno, pensado para que nuevos clientes la contacten.",
     highlights: [
-      "Diseño editorial",
-      "Vitrina de proyectos",
-      "Enfoque en contacto",
+      "Obras construidas",
+      "Recorridos por tipo de proyecto",
+      "Consulta por WhatsApp",
     ],
-    images: [],
+    images: [
+      "/projects/taller-dior/caminos.jpg",
+      "/projects/taller-dior/obras.jpg",
+    ],
     tint: "from-[#2b2a1f] via-[#191812] to-[#0c0c08]",
     whatsappName: "la landing de Taller Dior",
   },
@@ -106,11 +109,14 @@ export const projects: Project[] = [
     description:
       "Sitio web para Terromadas, agencia de viajes y turismo. Funciona junto a la plataforma de reservas que ya usaba la agencia y suma un panel de administración para que ella misma publique y actualice sus paquetes.",
     highlights: [
-      "Panel para cargar paquetes",
-      "Identidad propia de la agencia",
-      "Consultas directas",
+      "Paquetes por destino",
+      "Sección de viajes de 15",
+      "Cotización por WhatsApp",
     ],
-    images: [],
+    images: [
+      "/projects/terromadas/mockup.jpg",
+      "/projects/terromadas/home.jpg",
+    ],
     tint: "from-[#1f2b24] via-[#131a16] to-[#080c0a]",
     whatsappName: "el sitio de Terromadas",
   },
@@ -147,11 +153,14 @@ export const projects: Project[] = [
     description:
       "Landing page para Nativa Interiores, estudio de diseño de interiores. Muestra el estilo del estudio, sus servicios y sus ambientes, con llamadas a la acción para pedir una consulta.",
     highlights: [
-      "Galería de ambientes",
+      "Playlist de espacios",
       "Servicios del estudio",
-      "Enfoque en consultas",
+      "Agenda de visitas",
     ],
-    images: [],
+    images: [
+      "/projects/nativa-interiores/hogar.jpg",
+      "/projects/nativa-interiores/playlist.jpg",
+    ],
     tint: "from-[#33281e] via-[#1f1812] to-[#0f0b08]",
     whatsappName: "Nativa Interiores",
   },
@@ -170,7 +179,10 @@ export const projects: Project[] = [
       "Estética cálida y luminosa",
       "Enfoque en reservas",
     ],
-    images: [],
+    images: [
+      "/projects/alba-hotel/notebook.jpg",
+      "/projects/alba-hotel/mobile.jpg",
+    ],
     tint: "from-[#1e2a33] via-[#121a20] to-[#080c10]",
     whatsappName: "Alba Hotel & Spa",
   },
@@ -189,7 +201,10 @@ export const projects: Project[] = [
       "Imagen confiable",
       "Llamadas a la acción claras",
     ],
-    images: [],
+    images: [
+      "/projects/balance-contadores/notebook.jpg",
+      "/projects/balance-contadores/mobile.jpg",
+    ],
     tint: "from-[#222a2a] via-[#141818] to-[#0a0c0c]",
     whatsappName: "Balance, el estudio contable",
   },
