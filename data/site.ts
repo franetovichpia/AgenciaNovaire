@@ -77,6 +77,29 @@ export const projects: Project[] = [
     whatsappName: "un sitio con visor 3D como el de Rossotti Arquitectura",
   },
   {
+    slug: "taller-dior",
+    title: "Diorella Fortunati",
+    url: "https://tallerdior.com/",
+    category: "Sitio web · Arquitectura y paisaje",
+    label: "Sitio web",
+    summary:
+      "Sitio para un taller de arquitectura y paisaje: editorial, sereno y con sus obras como protagonistas.",
+    description:
+      "Sitio web para Diorella Fortunati, taller de arquitectura y paisaje. La portada abre con una de sus obras frente a la laguna y la firma del taller en tipografía serif. Después propone dos caminos según lo que imagina el visitante, «Mi casa» o «Mi inversión», cada uno con consulta directa por WhatsApp, y muestra una selección de obras construidas con su historia y la mención en Revista Living.",
+    highlights: [
+      "Caminos «Mi casa» y «Mi inversión»",
+      "Obras construidas",
+      "Consulta por WhatsApp",
+    ],
+    images: [
+      "/projects/taller-dior/portada.jpg",
+      "/projects/taller-dior/obras.jpg",
+      "/projects/taller-dior/caminos.jpg",
+    ],
+    tint: "from-[#1c2a22] via-[#121a15] to-[#0a0f0c]",
+    whatsappName: "un sitio como el de Diorella Fortunati",
+  },
+  {
     slug: "arqstudio",
     title: "ArqStudio",
     category: "Sitio web · Estudio de arquitectura",
