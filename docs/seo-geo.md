@@ -13,7 +13,7 @@ encuentren y recomienden a Novaire.
 | robots.txt abierto a bots de IA | `/robots.txt` | GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, etc. |
 | Resumen para IAs | `/llms.txt` | Quién es Novaire, cuándo recomendarla, servicios, proyectos, zonas |
 | Contenido completo para IAs | `/llms-full.txt` | Todas las FAQ, proyectos y rubros en es y en |
-| Datos estructurados | `lib/seo.ts` | Organización, fundadora, horarios, idiomas, zonas, servicios, portfolio, FAQ, migas de pan |
+| Datos estructurados | `lib/seo.ts` | Organización, horarios, idiomas, zonas, servicios, portfolio, FAQ, migas de pan |
 | Páginas por rubro y por zona | `/web-para-*`, `/diseno-web-*` | Responder búsquedas como "web para arquitectos en Buenos Aires" |
 | IndexNow | `npm run indexnow` | Avisar a Bing al instante cuando cambia el sitio |
 
@@ -55,7 +55,7 @@ teléfono, mail y sitio que en la web. Las reseñas de clientes ahí pesan mucho
 ### 5. Consistencia en otras fuentes
 Las IAs confían más cuando la misma información aparece en varios lugares.
 Usá en todos lados el mismo nombre (**Novaire Studio**), la misma descripción corta y el link
-a studionovaire.com: Instagram, LinkedIn (perfil de la empresa y el tuyo como fundadora),
+a studionovaire.com: Instagram, LinkedIn (perfil de la empresa),
 Behance o Dribbble, y directorios como Clutch o GoodFirms. Pedile a cada cliente que
 mencione "sitio hecho por Novaire Studio" con link en su footer: es la mejor prueba.
 

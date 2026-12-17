@@ -12,7 +12,6 @@ export { SITE_URL };
 export const SITE_NAME = "Novaire Studio";
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 const PHONE = "+541121542210";
 
@@ -47,7 +46,6 @@ export function organizationSchema(locale: Locale) {
     description: t.meta.orgDescription,
     slogan: t.meta.slogan,
     foundingDate: "2025-08",
-    founder: { "@id": FOUNDER_ID },
     email: siteConfig.email,
     telephone: PHONE,
     address: {
@@ -110,18 +108,6 @@ export function organizationSchema(locale: Locale) {
         })),
       ],
     },
-  };
-}
-
-export function founderSchema(locale: Locale) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": FOUNDER_ID,
-    name: "María Pía Franetovich",
-    jobTitle: getDictionary(locale).meta.founderRole,
-    worksFor: { "@id": ORG_ID },
-    knowsLanguage: ["es", "en", "pt"],
   };
 }
 

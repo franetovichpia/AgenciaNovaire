@@ -14,7 +14,7 @@ import {
   ogLocale,
   SITE_URL,
 } from "@/i18n/config";
-import { founderSchema, organizationSchema, websiteSchema } from "@/lib/seo";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 // Tipografías
 // Serif para títulos, acentos en cursiva y el logotipo
@@ -116,9 +116,7 @@ export default async function RootLayout({
     <html lang={htmlLang[lang]} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <JsonLd
-          data={[organizationSchema(lang), founderSchema(lang), websiteSchema()]}
-        />
+        <JsonLd data={[organizationSchema(lang), websiteSchema()]} />
       </head>
 
       <body
