@@ -14,7 +14,7 @@ import {
   ogLocale,
   SITE_URL,
 } from "@/i18n/config";
-import { organizationSchema, websiteSchema } from "@/lib/seo";
+import { founderSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 
 // Tipografías
 // Serif para títulos, acentos en cursiva y el logotipo
@@ -74,6 +74,14 @@ export async function generateMetadata({
     description: t.description,
     applicationName: "Novaire Studio",
     alternates: alternatesFor(lang, "/"),
+    // Códigos de verificación de Google Search Console y Bing Webmaster Tools.
+    // Se cargan como variables de entorno en Vercel (ver docs/seo-geo.md).
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+      other: process.env.BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+        : undefined,
+    },
     robots: {
       index: true,
       follow: true,
@@ -108,7 +116,9 @@ export default async function RootLayout({
     <html lang={htmlLang[lang]} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <JsonLd data={[organizationSchema(lang), websiteSchema()]} />
+        <JsonLd
+          data={[organizationSchema(lang), founderSchema(lang), websiteSchema()]}
+        />
       </head>
 
       <body

@@ -23,6 +23,10 @@ export const pt: Dictionary = {
     orgDescription:
       "Estúdio de design e desenvolvimento web na Argentina: sites para profissionais e empresas, lojas virtuais, sistemas de gestão, agendamento online e automações sob medida.",
     serviceType: "Design e desenvolvimento web",
+    slogan: "Web design para profissionais e empresas",
+    founderRole: "Fundadora e desenvolvedora web",
+    bookingService: "Agendamento online",
+    portfolioName: "Projetos da Novaire Studio",
   },
 
   nav: {

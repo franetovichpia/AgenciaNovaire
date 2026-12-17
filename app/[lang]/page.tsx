@@ -10,7 +10,7 @@ import { getNiches } from "@/data/niches";
 import { getProjects } from "@/data/projects";
 import { getDictionary } from "@/i18n";
 import { alternatesFor, isLocale, localizePath, ogLocale, SITE_URL } from "@/i18n/config";
-import { faqSchema } from "@/lib/seo";
+import { faqSchema, portfolioSchema } from "@/lib/seo";
 import { About } from "@/sections/about/about";
 import { Contact } from "@/sections/contact/contact";
 import { Faq } from "@/sections/faq/faq";
@@ -49,10 +49,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   const t = getDictionary(lang);
   const questions = getFaq(lang);
+  const projects = getProjects(lang);
 
   return (
     <>
-      <JsonLd data={faqSchema(questions)} />
+      <JsonLd data={[faqSchema(questions), portfolioSchema(lang, projects)]} />
       <Header locale={lang} path="/" />
 
       <main id="contenido-principal" className="pt-16">
@@ -64,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Projects
           t={t.projects}
           modal={t.modal}
-          projects={getProjects(lang)}
+          projects={projects}
         />
         <About t={t.about} />
         <Faq locale={lang} t={t.faq} questions={questions} />

@@ -25,6 +25,10 @@ export const es = {
     orgDescription:
       "Estudio de diseño y desarrollo web en Argentina: páginas web para profesionales y empresas, tiendas online, sistemas de gestión, reservas de turnos y automatizaciones a medida.",
     serviceType: "Diseño y desarrollo web",
+    slogan: "Diseño web para profesionales y empresas",
+    founderRole: "Fundadora y desarrolladora web",
+    bookingService: "Reserva de turnos online",
+    portfolioName: "Proyectos de Novaire Studio",
   },
 
   nav: {
