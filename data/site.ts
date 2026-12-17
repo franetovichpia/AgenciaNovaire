@@ -122,6 +122,30 @@ export const projects: Project[] = [
     whatsappName: "un sitio como el de Nuevas Formas De",
   },
   {
+    slug: "terromadas",
+    title: "Terromadas",
+    url: "https://terromadasviajes.com/",
+    category: "Sitio web · Agencia de turismo",
+    label: "Sitio con panel",
+    summary:
+      "Sitio para una agencia de viajes con paquetes por destino, viajes de 15 y cotización por WhatsApp, que la agencia actualiza sola.",
+    description:
+      "Sitio web para Terromadas, agencia de viajes y turismo. La portada invita a «Viajá. Explorá. Disfrutá» y suma un cotizador rápido (destino, fecha y pasajeros) que arma la consulta por WhatsApp. Los paquetes se filtran por destino (Argentina, Brasil en bus, Brasil aéreo, Caribe, salidas grupales) con precio y detalle, hay una sección especial de viajes de 15 con itinerarios descargables, y la agencia carga y actualiza sus paquetes desde un panel de administración.",
+    highlights: [
+      "Cotizador por WhatsApp",
+      "Paquetes filtrables por destino",
+      "Panel para cargar paquetes",
+    ],
+    images: [
+      "/projects/terromadas/inicio.jpg",
+      "/projects/terromadas/paquetes.jpg",
+      "/projects/terromadas/viajes-de-15.jpg",
+      "/projects/terromadas/mobile.jpg",
+    ],
+    tint: "from-[#3a1714] via-[#24100e] to-[#120807]",
+    whatsappName: "un sitio como el de Terromadas",
+  },
+  {
     slug: "arqstudio",
     title: "ArqStudio",
     category: "Sitio web · Estudio de arquitectura",

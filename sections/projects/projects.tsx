@@ -78,6 +78,7 @@ export function Projects() {
                 project={project}
                 index={index}
                 isActive={index === active}
+                total={projects.length}
                 paused={paused}
                 onActivate={() => {
                   setActive(index);
@@ -105,6 +106,7 @@ function DesktopCard({
   project,
   index,
   isActive,
+  total,
   paused,
   onActivate,
   onOpen,
@@ -112,6 +114,7 @@ function DesktopCard({
   project: Project;
   index: number;
   isActive: boolean;
+  total: number;
   paused: boolean;
   onActivate: () => void;
   onOpen: () => void;
@@ -147,10 +150,9 @@ function DesktopCard({
           else onActivate();
         }
       }}
-      className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-[1.75rem] bg-[#0a0a0a] text-white outline-none ring-offset-4 ring-offset-background transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-foreground ${
-        isActive ? "grow-[5]" : "grow"
-      }`}
-      style={{ flexBasis: 0 }}
+      className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-[1.75rem] bg-[#0a0a0a] text-white outline-none ring-offset-4 ring-offset-background transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-foreground`}
+      // Con muchos proyectos, la card abierta crece más para que el mockup se luzca.
+      style={{ flexBasis: 0, flexGrow: isActive ? Math.max(5, total) : 1 }}
     >
       {/* Imagen con zoom lento y leve paralaje según el mouse */}
       <div
