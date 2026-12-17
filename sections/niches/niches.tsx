@@ -60,7 +60,7 @@ function FlipCard({ niche, index }: { niche: Niche; index: number }) {
         >
           <p className="text-base leading-7 text-white/85">{niche.intro}</p>
 
-          <span className="inline-flex items-center justify-between gap-3 border-t border-white/20 pt-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#fff1b5]">
+          <span className="inline-flex items-center justify-between gap-3 border-t border-white/20 pt-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#d9d3c4]">
             Ver página de {niche.label.toLowerCase()}
             <ArrowUpRight className="h-5 w-5 shrink-0" />
           </span>
@@ -76,7 +76,7 @@ export function Niches() {
       id="rubros"
       className="card-section relative bg-background py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#fff1b5] blur-[100px]" />
+      <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#d9d3c4] blur-[100px]" />
       <div className="pointer-events-none absolute -right-20 bottom-4 h-80 w-80 rounded-full bg-[#0a0a0a]/15 blur-[110px]" />
 
       <Container className="relative">

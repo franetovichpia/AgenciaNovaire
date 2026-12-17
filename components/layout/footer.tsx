@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/common/container";
 import { niches } from "@/data/niches";
 import { zonePages } from "@/data/zones";
@@ -14,9 +15,10 @@ export function Footer() {
           <div>
             <Link
               href="/"
-              className="font-display text-4xl text-white sm:text-5xl"
+              className="text-6xl text-white sm:text-7xl"
+              aria-label="Studio Novaire, inicio"
             >
-              Novaire <span className="italic">studio</span>
+              <Logo tagline />
             </Link>
 
             <p className="mt-6 max-w-lg text-sm leading-7 text-white/50">

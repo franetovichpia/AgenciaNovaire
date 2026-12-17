@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
+  --stone: #d9d3c4;
   /* ===========================
       COLORES (monocromo)
   =========================== */
 
   --glass: rgba(255, 255, 255, 0.5);
   --glass-border: rgba(255, 255, 255, 0.75);
-  --page: #ddd7c8;
-  --background: #f7f4ed;
+  --page: #e7e4dc;
+  --background: #f7f6f2;
   --foreground: #0a0a0a;
 
-  --card: #f8f6f1;
+  --card: #fbfaf7;
   --card-foreground: #0a0a0a;
 
   --primary: #0a0a0a;
@@ -33,7 +34,7 @@
       TIPOGRAFÍA
   =========================== */
 
-  --font-display: var(--font-display);
+  --font-display: var(--font-serif);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-evolve: var(--font-evolve);
@@ -160,10 +161,14 @@ h6,
 h1,
 h2,
 .font-display {
-  font-weight: 800;
-  font-stretch: 112%;
-  text-transform: uppercase;
-  line-height: 1.04;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+h3,
+h4 {
+  font-weight: 500;
 }
 
 /* Acento en serif cursiva dentro de los títulos */
@@ -173,10 +178,8 @@ h1 .italic,
 h2 .italic {
   font-family: var(--font-serif), serif;
   font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  text-transform: none;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .font-serif-italic {
@@ -348,10 +351,9 @@ select {
 
 .font-impact {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.03em;
 }
 
 .vertical-word {
@@ -416,7 +418,7 @@ select {
   --primary: #f2f0ea;
   --primary-foreground: #0a0a0a;
   --border: #2e2e2e;
-  --accent: #fff1b5;
+  --accent: #d9d3c4;
   --accent-foreground: #0a0a0a;
   --glass: rgba(255, 255, 255, 0.07);
   --glass-border: rgba(255, 255, 255, 0.18);
@@ -437,24 +439,22 @@ select {
   box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.25);
 }
 
-/* Frase resaltada con #FFF1B5: marcador sobre claro, texto amarillo sobre oscuro */
+/* Frase resaltada: cursiva serif subrayada, sin color (estilo editorial del logo) */
 .hl {
-  background: #fff1b5;
-  color: #0a0a0a;
-  padding: 0 0.25em;
-  border-radius: 0.3em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .card-ink .hl {
-  background: none;
-  color: #fff1b5;
-  padding: 0;
+  color: #f2f0ea;
 }
 
 .card-ink .font-display .italic {
-  color: #fff1b5;
+  color: var(--stone);
 }
 
 @keyframes ticker-y {
@@ -477,11 +477,21 @@ select {
 
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px #fff1b5;
+  -webkit-text-stroke: 1px var(--stone);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vticker-track {
     animation: none;
+  }
+}
+
+/* Barra de avance de las cards de proyectos */
+@keyframes project-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  Archivo,
   Playfair_Display,
   Manrope,
   Space_Grotesk,
@@ -16,14 +15,8 @@ import { organizationSchema, websiteSchema } from "@/lib/seo";
 const playfair = Playfair_Display({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-serif",
-});
-
-// Grotesca ancha en mayúsculas para títulos
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-display",
 });
 
 const manrope = Manrope({
@@ -136,7 +129,6 @@ export default function RootLayout({
           ${playfair.variable}
           ${manrope.variable}
           ${evolveSans.variable}
-          ${archivo.variable}
           antialiased
         `}
       >

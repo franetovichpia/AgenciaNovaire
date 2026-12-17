@@ -64,7 +64,7 @@ export function NichePage({ niche }: { niche: Niche }) {
                 <div className="mt-9 max-w-md">
                   <Link
                     href="/agendar"
-                    className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#fff1b5] hover:text-[#fff1b5]"
+                    className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#d9d3c4] hover:text-[#d9d3c4]"
                   >
                     Solicitar una propuesta
                     <ArrowUpRight className="h-5 w-5" />

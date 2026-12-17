@@ -15,7 +15,7 @@ const problems = [
 export function Needs() {
   return (
     <section id="solutions" className="card-section card-ink relative py-16 text-white sm:py-24">
-      <div className="pointer-events-none absolute -right-24 top-6 h-72 w-72 rounded-full bg-[#fff1b5]/20 blur-[110px]" />
+      <div className="pointer-events-none absolute -right-24 top-6 h-72 w-72 rounded-full bg-[#d9d3c4]/20 blur-[110px]" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-white/10 blur-[110px]" />
       <Container className="relative">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
@@ -25,7 +25,7 @@ export function Needs() {
             viewport={{ once: true, amount: 0.4, margin: "0px 0px -18% 0px" }}
             transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#fff1b5]">El problema real</span>
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#d9d3c4]">El problema real</span>
             <h2 className="mt-5 max-w-xl font-display text-2xl text-white sm:text-3xl">
               No es falta de interés. Es que cuesta{" "}
               <span className="italic">encontrarte, entenderte o reservar con vos.</span>
@@ -45,7 +45,7 @@ export function Needs() {
                 transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 0.25 + index * 0.25 }}
                 className="glass rounded-[1.75rem] p-7"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#fff1b5] text-black"><Icon className="h-5 w-5" /></span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d9d3c4] text-black"><Icon className="h-5 w-5" /></span>
                 <p className="mt-5 text-base leading-7 text-white">{text}</p>
               </motion.div>
             ))}

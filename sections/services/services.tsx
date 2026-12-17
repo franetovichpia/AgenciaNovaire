@@ -113,7 +113,7 @@ export function Services() {
       id="services"
       className="card-section card-ink relative py-16 text-[#f3efe8] sm:py-24"
     >
-      <div className="pointer-events-none absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#fff1b5]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#d9d3c4]/15 blur-[120px]" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-[120px]" />
       <Container className="relative">
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-16">

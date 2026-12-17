@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 
+import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/common/container";
 
 const values = [
@@ -42,8 +43,8 @@ export function About() {
 
             <div className="relative mt-6 flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-8">
 
-              <span className="relative font-display text-4xl text-white sm:text-5xl">
-                Novaire <span className="italic text-white/80">studio</span>
+              <span className="relative text-6xl text-white sm:text-7xl">
+                <Logo tagline />
               </span>
 
               <div className="relative rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl">

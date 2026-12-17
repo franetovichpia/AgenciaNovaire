@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { Logo } from "@/components/brand/logo";
 import { navigation } from "@/data/site";
 
 export function Header() {
@@ -41,10 +42,11 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <Link
             href="/"
-            className="font-display text-xl"
+            className="text-[1.65rem]"
             onClick={closeMenu}
+            aria-label="Studio Novaire, inicio"
           >
-            Novaire <span className="italic">studio</span>
+            <Logo />
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">

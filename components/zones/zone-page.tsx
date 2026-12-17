@@ -58,7 +58,7 @@ export function ZonePageView({ page }: { page: ZonePage }) {
             <div className="mt-9 max-w-md">
               <Link
                 href="/agendar"
-                className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#fff1b5] hover:text-[#fff1b5]"
+                className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#d9d3c4] hover:text-[#d9d3c4]"
               >
                 Agendar una reunión gratuita
                 <ArrowUpRight className="h-5 w-5" />
@@ -73,7 +73,7 @@ export function ZonePageView({ page }: { page: ZonePage }) {
         <Ticker />
 
         <section className="card-section relative bg-background py-14 sm:py-20">
-          <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#fff1b5] blur-[100px]" />
+          <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#d9d3c4] blur-[100px]" />
           <Container className="relative">
             <Reveal direction="left">
               <h2 className="max-w-2xl font-display text-2xl sm:text-3xl lg:text-4xl">
@@ -120,7 +120,7 @@ export function ZonePageView({ page }: { page: ZonePage }) {
                 <Link
                   key={niche.slug}
                   href={niche.path}
-                  className="glass rounded-full px-5 py-3 text-sm font-medium transition hover:bg-[#fff1b5]"
+                  className="glass rounded-full px-5 py-3 text-sm font-medium transition hover:bg-[#d9d3c4]"
                 >
                   {niche.label}
                 </Link>

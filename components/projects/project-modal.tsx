@@ -200,6 +200,7 @@ function ModalContent({
           </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            {project.url ? (
             <a
               href={project.url}
               target="_blank"
@@ -209,6 +210,7 @@ function ModalContent({
               Visitar sitio
               <ArrowUpRight className="h-4 w-4" />
             </a>
+            ) : null}
 
             <a
               href={whatsappHref}
