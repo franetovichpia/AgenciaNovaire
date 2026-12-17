@@ -1,3 +1,8 @@
+import type { Locale } from "@/i18n/config";
+
+import { nichesEn, stepsEn } from "./niches.en";
+import { nichesPt, stepsPt } from "./niches.pt";
+
 export type Showcase = {
   eyebrow: string;
   title: string;
@@ -30,7 +35,9 @@ export type Niche = {
   whatsappText: string;
 };
 
-export const steps = [
+export type Step = { title: string; text: string };
+
+const steps: Step[] = [
   {
     title: "Conversamos",
     text: "Una reunión de 30 minutos, sin costo, para conocer tu negocio y lo que necesitás.",
@@ -45,7 +52,7 @@ export const steps = [
   },
 ];
 
-export const niches: Niche[] = [
+const nichesEs: Niche[] = [
   {
     slug: "arquitectos",
     label: "Arquitectos",
@@ -685,8 +692,28 @@ export const niches: Niche[] = [
   },
 ];
 
-export function getNiche(slug: string) {
-  const niche = niches.find((item) => item.slug === slug);
+const nichesByLocale: Record<Locale, Niche[]> = {
+  es: nichesEs,
+  en: nichesEn,
+  pt: nichesPt,
+};
+
+const stepsByLocale: Record<Locale, Step[]> = {
+  es: steps,
+  en: stepsEn,
+  pt: stepsPt,
+};
+
+export function getNiches(locale: Locale): Niche[] {
+  return nichesByLocale[locale];
+}
+
+export function getSteps(locale: Locale): Step[] {
+  return stepsByLocale[locale];
+}
+
+export function getNiche(locale: Locale, slug: string): Niche {
+  const niche = nichesByLocale[locale].find((item) => item.slug === slug);
   if (!niche) throw new Error(`Niche not found: ${slug}`);
   return niche;
 }

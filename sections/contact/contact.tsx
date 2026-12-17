@@ -6,8 +6,10 @@ import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
 import { siteConfig } from "@/data/site";
+import { fill } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-export function Contact() {
+export function Contact({ t }: { t: Dictionary["contact"] }) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -19,7 +21,12 @@ export function Contact() {
     const message = formData.get("message");
 
     const text = encodeURIComponent(
-      `Hola, soy ${name}.\n\nNegocio o proyecto: ${business}\nServicio: ${service}\n\n${message}`,
+      fill(t.messageTemplate, {
+        name: String(name ?? ""),
+        business: String(business ?? ""),
+        service: String(service ?? ""),
+        message: String(message ?? ""),
+      }),
     );
 
     window.open(`${siteConfig.whatsapp}?text=${text}`, "_blank");
@@ -31,17 +38,15 @@ export function Contact() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal direction="left">
             <span className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-              Contacto
+              {t.eyebrow}
             </span>
 
             <h2 className="mt-5 font-display text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl">
-              Contanos <span className="hl">qué querés crear.</span>
+              {t.title} <span className="hl">{t.titleHighlight}</span>
             </h2>
 
             <p className="mt-7 max-w-lg text-base leading-8 text-muted-foreground">
-              Compartinos tu idea, necesidad o proyecto. Vamos a analizarlo y
-              conversar sobre la mejor forma de convertirlo en una solución
-              digital.
+              {t.body}
             </p>
 
             <div className="mt-10 space-y-4">
@@ -56,8 +61,8 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-muted-foreground">WhatsApp</p>
-                  <p className="mt-1 font-semibold">Enviar un mensaje</p>
+                  <p className="text-xs text-muted-foreground">{t.whatsappLabel}</p>
+                  <p className="mt-1 font-semibold">{t.whatsappCta}</p>
                 </div>
               </a>
 
@@ -70,7 +75,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-muted-foreground">Email</p>
+                  <p className="text-xs text-muted-foreground">{t.emailLabel}</p>
                   <p className="mt-1 font-semibold">{siteConfig.email}</p>
                 </div>
               </a>
@@ -84,36 +89,32 @@ export function Contact() {
           >
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="space-y-2">
-                <span className="text-sm font-medium">Nombre</span>
+                <span className="text-sm font-medium">{t.name}</span>
 
                 <input
                   required
                   name="name"
                   type="text"
-                  placeholder="Tu nombre"
+                  placeholder={t.namePlaceholder}
                   className="h-14 w-full rounded-2xl border border-border bg-background px-4 text-sm"
                 />
               </label>
 
               <label className="space-y-2">
-                <span className="text-sm font-medium">
-                  Negocio o proyecto
-                </span>
+                <span className="text-sm font-medium">{t.business}</span>
 
                 <input
                   required
                   name="business"
                   type="text"
-                  placeholder="Nombre del negocio"
+                  placeholder={t.businessPlaceholder}
                   className="h-14 w-full rounded-2xl border border-border bg-background px-4 text-sm"
                 />
               </label>
             </div>
 
             <label className="mt-6 block space-y-2">
-              <span className="text-sm font-medium">
-                Servicio que necesitás
-              </span>
+              <span className="text-sm font-medium">{t.service}</span>
 
               <select
                 required
@@ -122,28 +123,22 @@ export function Contact() {
                 className="h-14 w-full rounded-2xl border border-border bg-background px-4 text-sm"
               >
                 <option value="" disabled>
-                  Seleccionar servicio
+                  {t.servicePlaceholder}
                 </option>
-
-                <option>Landing page</option>
-                <option>Sistema de gestión</option>
-                <option>E-commerce</option>
-                <option>Aplicación móvil</option>
-                <option>Diseño digital</option>
-                <option>Otro</option>
+                {t.serviceOptions.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
               </select>
             </label>
 
             <label className="mt-6 block space-y-2">
-              <span className="text-sm font-medium">
-                Contanos sobre tu idea
-              </span>
+              <span className="text-sm font-medium">{t.idea}</span>
 
               <textarea
                 required
                 name="message"
                 rows={6}
-                placeholder="¿Qué necesitás desarrollar?"
+                placeholder={t.ideaPlaceholder}
                 className="w-full resize-none rounded-2xl border border-border bg-background p-4 text-sm"
               />
             </label>
@@ -152,12 +147,12 @@ export function Contact() {
               type="submit"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-85"
             >
-              Enviar por WhatsApp
+              {t.submit}
               <ArrowRight className="h-4 w-4" />
             </button>
 
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              El formulario abrirá WhatsApp con la información ingresada.
+              {t.note}
             </p>
           </form>
           </Reveal>

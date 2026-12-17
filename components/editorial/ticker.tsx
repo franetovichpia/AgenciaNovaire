@@ -1,13 +1,8 @@
-const items = [
-  "Diseño web",
-  "Tiendas online",
-  "Sistemas de gestión",
-  "Aplicaciones móviles",
-  "Automatizaciones",
-  "Agenda online",
-];
+import { getDictionary } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 
-export function Ticker() {
+export function Ticker({ locale }: { locale: Locale }) {
+  const items = getDictionary(locale).ticker;
   const row = [...items, ...items];
 
   return (

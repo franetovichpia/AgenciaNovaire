@@ -3,17 +3,22 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
+import type { Project } from "@/data/projects";
 import { siteConfig } from "@/data/site";
-import type { Project } from "@/data/site";
+import { fill } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/es";
+
+type ModalT = Dictionary["modal"];
 
 type ProjectModalProps = {
   project: Project | null;
   onClose: () => void;
+  t: ModalT;
 };
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, onClose, t }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
 
@@ -33,7 +38,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   return (
     <AnimatePresence>
       {project ? (
-        <ModalContent key={project.slug} project={project} onClose={onClose} />
+        <ModalContent
+          key={project.slug}
+          project={project}
+          onClose={onClose}
+          t={t}
+        />
       ) : null}
     </AnimatePresence>
   );
@@ -42,9 +52,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 function ModalContent({
   project,
   onClose,
+  t,
 }: {
   project: Project;
   onClose: () => void;
+  t: ModalT;
 }) {
   const [slide, setSlide] = useState(0);
   const slideCount = project.images.length;
@@ -66,7 +78,7 @@ function ModalContent({
   }, [slideCount]);
 
   const whatsappHref = `${siteConfig.whatsapp}?text=${encodeURIComponent(
-    `Hola! Quiero un proyecto como ${project.whatsappName}...`,
+    fill(t.whatsappMessage, { name: project.whatsappName }),
   )}`;
 
   return (
@@ -82,7 +94,7 @@ function ModalContent({
     >
       <button
         type="button"
-        aria-label="Cerrar"
+        aria-label={t.close}
         onClick={onClose}
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
       />
@@ -96,7 +108,7 @@ function ModalContent({
       >
         <button
           type="button"
-          aria-label="Cerrar"
+          aria-label={t.close}
           onClick={onClose}
           className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition hover:bg-black/50"
         >
@@ -107,21 +119,31 @@ function ModalContent({
           className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-gradient-to-br sm:aspect-[16/8] ${project.tint}`}
         >
           {slideCount > 0 ? (
-            <Image
-              src={project.images[slide]}
-              alt={`Captura de ${project.title}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover object-top"
-              priority
-            />
+            <>
+              <Image
+                src={project.images[slide]}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="scale-110 object-cover opacity-70 blur-2xl"
+              />
+              <Image
+                src={project.images[slide]}
+                alt={fill(t.screenshotOf, { title: project.title })}
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-contain"
+                priority
+              />
+            </>
           ) : (
             <div className="flex h-full w-full items-center justify-center">
               <span
                 className="font-evolve text-3xl tracking-[-0.02em] sm:text-3xl"
                 style={{ color: "#f2f0ea" }}
               >
-                Capturas próximamente
+                {t.comingSoon}
               </span>
             </div>
           )}
@@ -130,7 +152,7 @@ function ModalContent({
             <>
               <button
                 type="button"
-                aria-label="Foto anterior"
+                aria-label={t.prevPhoto}
                 onClick={() =>
                   setSlide((current) => (current - 1 + slideCount) % slideCount)
                 }
@@ -141,7 +163,7 @@ function ModalContent({
 
               <button
                 type="button"
-                aria-label="Foto siguiente"
+                aria-label={t.nextPhoto}
                 onClick={() => setSlide((current) => (current + 1) % slideCount)}
                 className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition hover:bg-black/50"
               >
@@ -153,7 +175,7 @@ function ModalContent({
                   <button
                     key={image}
                     type="button"
-                    aria-label={`Ir a la foto ${index + 1}`}
+                    aria-label={fill(t.goToPhoto, { n: index + 1 })}
                     onClick={() => setSlide(index)}
                     className={`h-1.5 rounded-full transition-all ${
                       index === slide ? "w-6 bg-white" : "w-1.5 bg-white/40"
@@ -189,15 +211,29 @@ function ModalContent({
             ))}
           </ul>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
-          >
-            Quiero este proyecto
-            <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold text-foreground transition hover:bg-secondary sm:w-auto"
+            >
+              {t.visit}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            ) : null}
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
+            >
+              {t.want}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>

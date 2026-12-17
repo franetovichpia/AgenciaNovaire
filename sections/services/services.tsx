@@ -16,110 +16,38 @@ import {
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
 
-type Service = {
-  number: string;
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  features: string[];
-};
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-const services: Service[] = [
-  {
-    number: "01",
-    title: "Páginas web profesionales",
-    description:
-      "Sitios web para profesionales, estudios y empresas, adaptados a celulares y orientados a generar consultas, con tu marca y un camino claro para contactarte.",
-    icon: Code2,
-    features: [
-      "Diseño a medida",
-      "Optimizada para celular",
-      "Botón de WhatsApp",
-      "Formulario de contacto",
-    ],
-  },
-  {
-    number: "02",
-    title: "Sistemas de gestión a medida",
-    description:
-      "Herramientas para organizar clientes, ventas, turnos, stock y procesos internos en un solo lugar, sin planillas sueltas ni tareas manuales.",
-    icon: LayoutDashboard,
-    features: [
-      "Panel de control",
-      "Gestión de usuarios",
-      "Reportes y métricas",
-      "Tareas automáticas",
-    ],
-  },
-  {
-    number: "03",
-    title: "Tiendas online y e-commerce",
-    description:
-      "Catálogos, pagos, pedidos y administración de productos en una tienda online lista para vender, con un panel simple para gestionarla.",
-    icon: ShoppingBag,
-    features: [
-      "Catálogo de productos",
-      "Carrito y checkout",
-      "Medios de pago",
-      "Panel de administración",
-    ],
-  },
-  {
-    number: "04",
-    title: "Aplicaciones móviles",
-    description:
-      "Aplicaciones y soluciones web adaptadas a las necesidades de cada negocio: para Android o instalables como PWA, con notificaciones y datos en la nube.",
-    icon: Smartphone,
-    features: [
-      "App para Android",
-      "Instalable como PWA",
-      "Notificaciones push",
-      "Datos en la nube",
-    ],
-  },
-  {
-    number: "05",
-    title: "Diseño UI/UX e interfaces digitales",
-    description:
-      "Diseño de experiencias, interfaces y prototipos para productos digitales, con una identidad visual coherente antes de escribir una línea de código.",
-    icon: Palette,
-    features: [
-      "Interfaces UI/UX",
-      "Wireframes",
-      "Prototipos interactivos",
-      "Identidad de marca",
-    ],
-  },
-  {
-    number: "06",
-    title: "Automatización de procesos",
-    description:
-      "Integraciones entre herramientas, notificaciones y tareas repetitivas automatizadas: avisos, mails y carga de datos que hoy hacés a mano.",
-    icon: Workflow,
-    features: [
-      "Envío de emails",
-      "Alertas automáticas",
-      "Formularios conectados",
-      "Procesos internos",
-    ],
-  },
+// Un ícono por servicio, en el mismo orden que t.items.
+const icons: LucideIcon[] = [
+  Code2,
+  LayoutDashboard,
+  ShoppingBag,
+  Smartphone,
+  Palette,
+  Workflow,
 ];
 
-export function Services() {
+export function Services({ t }: { t: Dictionary["services"] }) {
   const [active, setActive] = useState(0);
+  const services = t.items.map((item, index) => ({
+    ...item,
+    number: String(index + 1).padStart(2, "0"),
+    icon: icons[index] ?? Code2,
+  }));
 
   return (
     <section
       id="services"
       className="card-section card-ink relative py-16 text-[#f3efe8] sm:py-24"
     >
-      <div className="pointer-events-none absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#fff1b5]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#d9d3c4]/15 blur-[120px]" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-[120px]" />
       <Container className="relative">
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-16">
           <Reveal direction="left" className="relative lg:min-h-[28rem] lg:w-24 lg:self-stretch">
             <h2 className="font-impact text-5xl leading-none text-accent sm:text-6xl lg:hidden">
-              Servicios
+              {t.word}
             </h2>
 
             <div
@@ -132,11 +60,11 @@ export function Services() {
                     {[0, 1, 2].map((n) => (
                       <div key={n} className="flex flex-col items-center">
                         <span className="font-impact vertical-word-lg py-6 text-[3.5rem] leading-none text-accent">
-                          Servicios
+                          {t.word}
                         </span>
                         <span className="h-2 w-2 rounded-full bg-accent" />
                         <span className="font-impact text-outline vertical-word-lg py-6 text-[3.5rem] leading-none text-accent">
-                          Servicios
+                          {t.word}
                         </span>
                         <span className="h-2 w-2 rounded-full bg-accent" />
                       </div>
@@ -149,9 +77,8 @@ export function Services() {
 
           <Reveal className="glass relative rounded-[2rem] p-6 sm:p-9">
             <p className="mb-8 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
-              Productos digitales pensados para{" "}
-              <span className="hl">comunicar, vender, organizar</span> y
-              simplificar procesos.
+              {t.intro} <span className="hl">{t.introHighlight}</span>{" "}
+              {t.introEnd}
             </p>
 
             <div className="border-t border-white/15">

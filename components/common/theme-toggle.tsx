@@ -13,7 +13,11 @@ function getInitialTheme(): "light" | "dark" {
     : "light";
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({
+  labels,
+}: {
+  labels: { light: string; dark: string };
+}) {
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
 
   function toggleTheme() {
@@ -27,9 +31,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={
-        theme === "dark" ? "Activar modo claro" : "Activar modo oscuro"
-      }
+      aria-label={theme === "dark" ? labels.light : labels.dark}
       className="flex h-11 w-11 items-center justify-center rounded-full border border-current/25 text-current transition duration-300 hover:border-accent hover:bg-accent hover:text-accent-foreground"
     >
       {theme === "dark" ? (
