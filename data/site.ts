@@ -53,6 +53,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "rossotti-arquitectura",
+    title: "Rossotti Arquitectura",
+    url: "https://rossottiarquitectura.com.ar/",
+    category: "Sitio web · Arquitectura y BIM",
+    label: "Sitio con visor 3D",
+    summary:
+      "Sitio profesional para un arquitecto y consultor BIM, con visor 3D de modelos IFC y panel de administración propio.",
+    description:
+      "Sitio web para Emiliano Gabriel Rossotti, arquitecto y consultor en proyectos integrativos. La portada guía al visitante con dos caminos (proyecto privado o integrativo), y la sección Dimensión 3D muestra sus modelos BIM en el navegador: se pueden recorrer en modo paseo, transparentar u ocultar materiales y filtrar por elementos como muros, losas o escaleras. Incluye un panel de administración para que él mismo publique proyectos, suba modelos, configure materiales y comparta el avance con sus clientes.",
+    highlights: [
+      "Visor 3D de modelos BIM",
+      "Panel de administración",
+      "Caminos según el tipo de proyecto",
+    ],
+    images: [
+      "/projects/rossotti-arquitectura/inicio.jpg",
+      "/projects/rossotti-arquitectura/visor-3d.jpg",
+      "/projects/rossotti-arquitectura/materiales.jpg",
+      "/projects/rossotti-arquitectura/panel.jpg",
+    ],
+    tint: "from-[#0b2236] via-[#081a2a] to-[#050f18]",
+    whatsappName: "un sitio con visor 3D como el de Rossotti Arquitectura",
+  },
+  {
     slug: "arqstudio",
     title: "ArqStudio",
     category: "Sitio web · Estudio de arquitectura",
