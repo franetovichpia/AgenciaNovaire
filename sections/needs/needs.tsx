@@ -5,14 +5,17 @@ import { CalendarCheck, MessageSquareText, SearchX, TimerReset } from "lucide-re
 
 import { Container } from "@/components/common/container";
 
-const problems = [
-  { icon: SearchX, text: "Tus clientes no encuentran información clara sobre lo que ofrecés." },
-  { icon: MessageSquareText, text: "Dependés de Instagram o repetís las mismas respuestas por WhatsApp." },
-  { icon: TimerReset, text: "Coordinás consultas y turnos manualmente y perdés tiempo." },
-  { icon: CalendarCheck, text: "Recibís consultas, pero no tenés un camino simple para convertirlas en clientes." },
-];
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-export function Needs() {
+// Un ícono por problema, en el mismo orden que t.problems.
+const icons = [SearchX, MessageSquareText, TimerReset, CalendarCheck];
+
+export function Needs({ t }: { t: Dictionary["needs"] }) {
+  const problems = t.problems.map((text, index) => ({
+    icon: icons[index] ?? SearchX,
+    text,
+  }));
+
   return (
     <section id="solutions" className="card-section card-ink relative py-16 text-white sm:py-24">
       <div className="pointer-events-none absolute -right-24 top-6 h-72 w-72 rounded-full bg-[#d9d3c4]/20 blur-[110px]" />
@@ -25,13 +28,12 @@ export function Needs() {
             viewport={{ once: true, amount: 0.4, margin: "0px 0px -18% 0px" }}
             transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#d9d3c4]">El problema real</span>
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#d9d3c4]">{t.eyebrow}</span>
             <h2 className="mt-5 max-w-xl font-display text-2xl text-white sm:text-3xl">
-              No es falta de interés. Es que cuesta{" "}
-              <span className="italic">encontrarte, entenderte o reservar con vos.</span>
+              {t.title} <span className="italic">{t.titleAccent}</span>
             </h2>
             <p className="mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
-              Estas son las cuatro cosas que más te están frenando ahora mismo. Diseñamos tu presencia digital para resolverlas, incluso cuando vos no estás conectado.
+              {t.body}
             </p>
           </motion.div>
 

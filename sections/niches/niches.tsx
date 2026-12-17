@@ -6,9 +6,21 @@ import { ArrowUpRight, MousePointerClick } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
-import { niches, type Niche } from "@/data/niches";
+import type { Niche } from "@/data/niches";
+import { fill, localizePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-function FlipCard({ niche, index }: { niche: Niche; index: number }) {
+function FlipCard({
+  niche,
+  index,
+  href,
+  t,
+}: {
+  niche: Niche;
+  index: number;
+  href: string;
+  t: Dictionary["niches"];
+}) {
   const [flipped, setFlipped] = useState(false);
 
   return (
@@ -46,14 +58,14 @@ function FlipCard({ niche, index }: { niche: Niche; index: number }) {
             </h3>
             <p className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-foreground/60">
               <MousePointerClick className="h-4 w-4" />
-              Descubrí más
+              {t.discover}
             </p>
           </div>
         </div>
 
         {/* Dorso: la información y el enlace a la página */}
         <Link
-          href={niche.path}
+          href={href}
           tabIndex={flipped ? 0 : -1}
           aria-hidden={!flipped}
           className="absolute inset-0 flex flex-col justify-between rounded-[2rem] bg-[#0a0a0a] p-7 text-[#f2f0ea] shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)]"
@@ -61,7 +73,7 @@ function FlipCard({ niche, index }: { niche: Niche; index: number }) {
           <p className="text-base leading-7 text-white/85">{niche.intro}</p>
 
           <span className="inline-flex items-center justify-between gap-3 border-t border-white/20 pt-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#d9d3c4]">
-            Ver página de {niche.label.toLowerCase()}
+            {fill(t.seePage, { label: niche.label.toLowerCase() })}
             <ArrowUpRight className="h-5 w-5 shrink-0" />
           </span>
         </Link>
@@ -70,7 +82,15 @@ function FlipCard({ niche, index }: { niche: Niche; index: number }) {
   );
 }
 
-export function Niches() {
+export function Niches({
+  locale,
+  t,
+  niches,
+}: {
+  locale: Locale;
+  t: Dictionary["niches"];
+  niches: Niche[];
+}) {
   return (
     <section
       id="rubros"
@@ -83,20 +103,19 @@ export function Niches() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <Reveal direction="left">
             <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-              Webs por rubro
+              {t.eyebrow}
             </span>
             <h2 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl">
-              Diseño web pensado para{" "}
+              {t.title}{" "}
               <span className="italic">
-                <span className="hl">tu actividad.</span>
+                <span className="hl">{t.titleHighlight}</span>
               </span>
             </h2>
           </Reveal>
 
           <Reveal direction="right">
             <p className="max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-              Cada rubro tiene sus propias necesidades. Pasá el cursor por tu
-              actividad y mirá cómo trabajamos.
+              {t.body}
             </p>
           </Reveal>
         </div>
@@ -104,7 +123,12 @@ export function Niches() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {niches.map((niche, index) => (
             <Reveal key={niche.slug} delay={(index % 3) * 0.3}>
-              <FlipCard niche={niche} index={index} />
+              <FlipCard
+                niche={niche}
+                index={index}
+                href={localizePath(locale, niche.path)}
+                t={t}
+              />
             </Reveal>
           ))}
         </div>

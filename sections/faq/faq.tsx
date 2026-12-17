@@ -13,14 +13,26 @@ import { ArrowUpRight, MessageCircle, Plus } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
-import { questions } from "@/data/faq";
+import type { FaqItem } from "@/data/faq";
 import { siteConfig } from "@/data/site";
+import { localizePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/es";
+
+type FaqT = Dictionary["faq"];
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export function Faq() {
+export function Faq({
+  locale,
+  t,
+  questions,
+}: {
+  locale: Locale;
+  t: FaqT;
+  questions: FaqItem[];
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -71,7 +83,7 @@ export function Faq() {
   }
 
   const whatsappHref = `${siteConfig.whatsapp}?text=${encodeURIComponent(
-    "Hola! Tengo una consulta sobre Novaire Studio...",
+    t.whatsappMessage,
   )}`;
 
   return (
@@ -95,17 +107,15 @@ export function Faq() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal direction="left">
               <span className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-                Preguntas frecuentes
+                {t.eyebrow}
               </span>
 
               <h2 className="mt-5 font-display text-5xl sm:text-6xl">
-                Información clara{" "}
-                <span className="italic">antes de empezar.</span>
+                {t.title} <span className="italic">{t.titleAccent}</span>
               </h2>
 
               <p className="mt-6 max-w-md text-base leading-8 text-muted-foreground">
-                Las dudas más comunes sobre cómo trabajamos, los tiempos y lo
-                que incluye cada proyecto.
+                {t.body}
               </p>
 
               {/* Contador dinámico de la pregunta en pantalla */}
@@ -223,7 +233,11 @@ export function Faq() {
             })}
 
             <div className="mt-12">
-              <HelpCard whatsappHref={whatsappHref} />
+              <HelpCard
+                whatsappHref={whatsappHref}
+                bookHref={localizePath(locale, "/agendar")}
+                t={t}
+              />
             </div>
           </div>
         </div>
@@ -232,16 +246,23 @@ export function Faq() {
   );
 }
 
-function HelpCard({ whatsappHref }: { whatsappHref: string }) {
+function HelpCard({
+  whatsappHref,
+  bookHref,
+  t,
+}: {
+  whatsappHref: string;
+  bookHref: string;
+  t: FaqT;
+}) {
   return (
     <div className="card-ink flex flex-col gap-6 rounded-[1.75rem] p-7 sm:p-9">
       <div>
         <p className="font-display text-2xl leading-tight">
-          ¿Te quedó <span className="italic">alguna duda?</span>
+          {t.helpTitle} <span className="italic">{t.helpTitleAccent}</span>
         </p>
         <p className="mt-3 max-w-sm text-sm leading-7 text-white/60">
-          Escribinos y te respondemos personalmente, o agendá una primera
-          reunión gratuita de 30 minutos.
+          {t.helpText}
         </p>
       </div>
 
@@ -253,13 +274,13 @@ function HelpCard({ whatsappHref }: { whatsappHref: string }) {
           className="inline-flex items-center gap-2 rounded-full bg-[#f7f6f2] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0a] transition hover:bg-white"
         >
           <MessageCircle className="h-4 w-4" />
-          WhatsApp
+          {t.whatsapp}
         </a>
         <Link
-          href="/agendar"
+          href={bookHref}
           className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10"
         >
-          Agendar reunión
+          {t.book}
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>

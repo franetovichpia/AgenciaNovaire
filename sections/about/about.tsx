@@ -5,28 +5,14 @@ import { motion } from "framer-motion";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/common/container";
 
-const values = [
-  {
-    number: "01",
-    title: "Diseño con intención",
-    description:
-      "Cada decisión visual responde a un objetivo y acompaña la identidad de la marca.",
-  },
-  {
-    number: "02",
-    title: "Tecnología funcional",
-    description:
-      "Construimos soluciones claras, mantenibles y preparadas para evolucionar.",
-  },
-  {
-    number: "03",
-    title: "Trabajo cercano",
-    description:
-      "Creemos en una comunicación directa, transparente y colaborativa.",
-  },
-];
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-export function About() {
+export function About({ t }: { t: Dictionary["about"] }) {
+  const values = t.values.map((value, index) => ({
+    ...value,
+    number: String(index + 1).padStart(2, "0"),
+  }));
+
   return (
     <section id="about" className="card-section bg-background py-16 sm:py-24">
       <Container>
@@ -38,7 +24,7 @@ export function About() {
             transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-              Sobre Novaire
+              {t.eyebrow}
             </span>
 
             <div className="relative mt-6 flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-8">
@@ -49,12 +35,11 @@ export function About() {
 
               <div className="relative rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl">
                 <p className="text-lg leading-8 text-white">
-                  Estrategia, diseño y desarrollo trabajando en una misma
-                  dirección.
+                  {t.cardText}
                 </p>
 
                 <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/50">
-                  Estudio Novaire
+                  {t.cardLabel}
                 </p>
               </div>
             </div>
@@ -68,15 +53,11 @@ export function About() {
             className="flex flex-col justify-center"
           >
             <h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.05em] sm:text-3xl lg:text-4xl">
-              Creamos herramientas digitales que ayudan a los negocios a{" "}
-              <span className="hl">verse mejor, trabajar mejor y crecer.</span>
+              {t.title} <span className="hl">{t.titleHighlight}</span>
             </h2>
 
             <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground">
-              Novaire nace como un estudio digital enfocado en desarrollar
-              soluciones personalizadas para empresas, profesionales y
-              emprendimientos. No trabajamos con fórmulas genéricas: cada
-              proyecto parte de una necesidad concreta.
+              {t.body}
             </p>
 
             <div className="mt-10 space-y-6">

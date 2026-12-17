@@ -10,15 +10,21 @@ import { ProcessBand } from "@/components/editorial/process-band";
 import { Ticker } from "@/components/editorial/ticker";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { niches, type Niche } from "@/data/niches";
-import { projects, siteConfig } from "@/data/site";
+import { getNiches, type Niche } from "@/data/niches";
+import { getProjects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
+import { getDictionary } from "@/i18n";
+import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
 
-export function NichePage({ niche }: { niche: Niche }) {
+export function NichePage({ niche, locale }: { niche: Niche; locale: Locale }) {
+  const t = getDictionary(locale).landing;
+  const to = (href: string) => localizePath(locale, href);
+  const projects = getProjects(locale);
   const examples = niche.exampleSlugs.flatMap((slug) =>
     projects.filter((project) => project.slug === slug),
   );
-  const others = niches.filter((item) => item.slug !== niche.slug);
+  const others = getNiches(locale).filter((item) => item.slug !== niche.slug);
   const whatsappHref = `${siteConfig.whatsapp}?text=${encodeURIComponent(
     niche.whatsappText,
   )}`;
@@ -27,19 +33,19 @@ export function NichePage({ niche }: { niche: Niche }) {
     <>
       <JsonLd
         data={[
-          serviceSchema({
+          serviceSchema(locale, {
             name: niche.seoTitle,
             description: niche.seoDescription,
             path: niche.path,
           }),
           faqSchema(niche.faq),
-          breadcrumbSchema([
-            { name: "Inicio", path: "/" },
+          breadcrumbSchema(locale, [
+            { name: t.home, path: "/" },
             { name: niche.seoTitle, path: niche.path },
           ]),
         ]}
       />
-      <Header />
+      <Header locale={locale} path={niche.path} />
 
       <main className="pt-16">
         <section className="card-section card-ink relative flex min-h-[68svh] items-end text-white">
@@ -63,15 +69,13 @@ export function NichePage({ niche }: { niche: Niche }) {
 
                 <div className="mt-9 max-w-md">
                   <Link
-                    href="/agendar"
+                    href={to("/agendar")}
                     className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#d9d3c4] hover:text-[#d9d3c4]"
                   >
-                    Solicitar una propuesta
+                    {t.requestProposal}
                     <ArrowUpRight className="h-5 w-5" />
                   </Link>
-                  <p className="mt-3 text-xs text-white/55">
-                    Sin costo · 30 minutos · Sin compromiso
-                  </p>
+                  <p className="mt-3 text-xs text-white/55">{t.note}</p>
                 </div>
               </div>
 
@@ -115,7 +119,7 @@ export function NichePage({ niche }: { niche: Niche }) {
           </Container>
         </section>
 
-        <Ticker />
+        <Ticker locale={locale} />
 
         <section className="card-section card-ink py-14 text-[#f3efe8] sm:py-20">
           <Container>
@@ -125,7 +129,7 @@ export function NichePage({ niche }: { niche: Niche }) {
                   aria-hidden="true"
                   className="font-impact vertical-word block shrink-0 text-[3.25rem] leading-none text-accent sm:text-[5rem]"
                 >
-                  Incluye
+                  {t.includesWord}
                 </span>
               </Reveal>
 
@@ -163,10 +167,10 @@ export function NichePage({ niche }: { niche: Niche }) {
           <section className="card-section bg-background py-14 sm:py-20">
             <Container>
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-                Trabajos reales
+                {t.realWork}
               </span>
               <h2 className="mt-5 max-w-2xl font-display text-3xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-3xl lg:text-4xl">
-                Proyectos que ya desarrollamos.
+                {t.realWorkTitle}
               </h2>
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -360,14 +364,14 @@ export function NichePage({ niche }: { niche: Niche }) {
           </section>
         ))}
 
-        <ProcessBand steps={niche.steps} />
+        <ProcessBand steps={niche.steps} word={t.processWord} />
 
         <section className="card-section bg-background py-14 sm:py-20">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
               <Reveal direction="left">
                 <h2 className="font-display text-3xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-3xl">
-                  Preguntas frecuentes
+                  {t.faqTitle}
                 </h2>
               </Reveal>
 
@@ -398,20 +402,20 @@ export function NichePage({ niche }: { niche: Niche }) {
             <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <h2 className="max-w-2xl font-display text-3xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-3xl lg:text-4xl">
-                  Hablemos de tu{" "}
-                  <span className="italic text-accent">proyecto.</span>
+                  {t.ctaTitle}{" "}
+                  <span className="italic text-accent">{t.ctaTitleAccent}</span>
                 </h2>
                 <p className="mt-4 max-w-md text-base leading-8 text-white/65">
-                  Contanos qué necesitás y te preparamos una propuesta a medida.
+                  {t.ctaText}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/agendar"
+                  href={to("/agendar")}
                   className="rounded-full bg-accent px-7 py-4 text-center text-sm font-semibold text-[#0a0a0a]"
                 >
-                  Agendar una reunión
+                  {t.ctaBook}
                 </Link>
                 <a
                   href={whatsappHref}
@@ -419,17 +423,17 @@ export function NichePage({ niche }: { niche: Niche }) {
                   rel="noreferrer"
                   className="rounded-full border border-white/30 px-7 py-4 text-center text-sm font-semibold"
                 >
-                  Escribir por WhatsApp
+                  {t.ctaWhatsapp}
                 </a>
               </div>
             </Reveal>
 
             <div className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-8 text-sm text-white/60">
-              <span>También hacemos webs para:</span>
+              <span>{t.alsoFor}</span>
               {others.map((item) => (
                 <Link
                   key={item.slug}
-                  href={item.path}
+                  href={to(item.path)}
                   className="text-white underline-offset-4 hover:underline"
                 >
                   {item.label}
@@ -440,7 +444,7 @@ export function NichePage({ niche }: { niche: Niche }) {
         </section>
       </main>
 
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

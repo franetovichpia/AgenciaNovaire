@@ -9,13 +9,24 @@ import { ProcessBand } from "@/components/editorial/process-band";
 import { Ticker } from "@/components/editorial/ticker";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { niches, steps } from "@/data/niches";
+import { getNiches, getSteps } from "@/data/niches";
 import { siteConfig } from "@/data/site";
-import { zonePages, type ZonePage } from "@/data/zones";
+import { getZonePages, type ZonePage } from "@/data/zones";
+import { getDictionary } from "@/i18n";
+import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
 
-export function ZonePageView({ page }: { page: ZonePage }) {
-  const others = zonePages.filter((item) => item.slug !== page.slug);
+export function ZonePageView({
+  page,
+  locale,
+}: {
+  page: ZonePage;
+  locale: Locale;
+}) {
+  const t = getDictionary(locale).landing;
+  const to = (href: string) => localizePath(locale, href);
+  const niches = getNiches(locale);
+  const others = getZonePages(locale).filter((item) => item.slug !== page.slug);
   const whatsappHref = `${siteConfig.whatsapp}?text=${encodeURIComponent(
     page.whatsappText,
   )}`;
@@ -24,19 +35,19 @@ export function ZonePageView({ page }: { page: ZonePage }) {
     <>
       <JsonLd
         data={[
-          serviceSchema({
+          serviceSchema(locale, {
             name: page.seoTitle,
             description: page.seoDescription,
             path: page.path,
           }),
           faqSchema(page.faq),
-          breadcrumbSchema([
-            { name: "Inicio", path: "/" },
+          breadcrumbSchema(locale, [
+            { name: t.home, path: "/" },
             { name: page.seoTitle, path: page.path },
           ]),
         ]}
       />
-      <Header />
+      <Header locale={locale} path={page.path} />
 
       <main className="pt-16">
         <section className="card-section card-ink relative flex min-h-[60svh] items-end text-white">
@@ -57,20 +68,18 @@ export function ZonePageView({ page }: { page: ZonePage }) {
 
             <div className="mt-9 max-w-md">
               <Link
-                href="/agendar"
+                href={to("/agendar")}
                 className="flex items-center justify-between gap-6 border-b border-white/50 pb-4 text-base font-medium transition hover:border-[#d9d3c4] hover:text-[#d9d3c4]"
               >
-                Agendar una reunión gratuita
+                {t.bookFree}
                 <ArrowUpRight className="h-5 w-5" />
               </Link>
-              <p className="mt-3 text-xs text-white/55">
-                Sin costo · 30 minutos · Sin compromiso
-              </p>
+              <p className="mt-3 text-xs text-white/55">{t.note}</p>
             </div>
           </Container>
         </section>
 
-        <Ticker />
+        <Ticker locale={locale} />
 
         <section className="card-section relative bg-background py-14 sm:py-20">
           <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#d9d3c4] blur-[100px]" />
@@ -112,14 +121,15 @@ export function ZonePageView({ page }: { page: ZonePage }) {
           <Container>
             <Reveal direction="left">
               <h2 className="max-w-2xl font-display text-2xl sm:text-3xl lg:text-4xl">
-                Webs para tu <span className="hl">rubro</span>
+                {t.websForYour}{" "}
+                <span className="hl">{t.websForYourHighlight}</span>
               </h2>
             </Reveal>
             <div className="mt-8 flex flex-wrap gap-3">
               {niches.map((niche) => (
                 <Link
                   key={niche.slug}
-                  href={niche.path}
+                  href={to(niche.path)}
                   className="glass rounded-full px-5 py-3 text-sm font-medium transition hover:bg-[#d9d3c4]"
                 >
                   {niche.label}
@@ -129,14 +139,14 @@ export function ZonePageView({ page }: { page: ZonePage }) {
           </Container>
         </section>
 
-        <ProcessBand steps={steps} />
+        <ProcessBand steps={getSteps(locale)} word={t.processWord} />
 
         <section className="card-section bg-background py-14 sm:py-20">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
               <Reveal direction="left">
                 <h2 className="font-display text-2xl sm:text-3xl">
-                  Preguntas frecuentes
+                  {t.faqTitle}
                 </h2>
               </Reveal>
 
@@ -167,19 +177,19 @@ export function ZonePageView({ page }: { page: ZonePage }) {
             <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <h2 className="max-w-2xl font-display text-2xl sm:text-3xl lg:text-4xl">
-                  Hablemos de tu <span className="italic">proyecto.</span>
+                  {t.ctaTitle} <span className="italic">{t.ctaTitleAccent}</span>
                 </h2>
                 <p className="mt-4 max-w-md text-base leading-8 text-white/70">
-                  Contanos qué necesitás y te preparamos una propuesta a medida.
+                  {t.ctaText}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/agendar"
+                  href={to("/agendar")}
                   className="rounded-full bg-accent px-7 py-4 text-center text-sm font-semibold text-black"
                 >
-                  Agendar una reunión
+                  {t.ctaBook}
                 </Link>
                 <a
                   href={whatsappHref}
@@ -187,17 +197,17 @@ export function ZonePageView({ page }: { page: ZonePage }) {
                   rel="noreferrer"
                   className="rounded-full border border-white/30 px-7 py-4 text-center text-sm font-semibold"
                 >
-                  Escribir por WhatsApp
+                  {t.ctaWhatsapp}
                 </a>
               </div>
             </Reveal>
 
             <div className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-8 text-sm text-white/60">
-              <span>También:</span>
+              <span>{t.alsoZones}</span>
               {others.map((item) => (
                 <Link
                   key={item.slug}
-                  href={item.path}
+                  href={to(item.path)}
                   className="text-white underline-offset-4 hover:underline"
                 >
                   {item.label}
@@ -208,7 +218,7 @@ export function ZonePageView({ page }: { page: ZonePage }) {
         </section>
       </main>
 
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

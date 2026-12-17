@@ -1,4 +1,4 @@
-import { niches } from "@/data/niches";
+import { getNiches } from "@/data/niches";
 import { siteConfig } from "@/data/site";
 import { zonePages } from "@/data/zones";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -6,7 +6,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export function GET() {
-  const pages = niches
+  const pages = getNiches("es")
     .map((niche) => `- [${niche.seoTitle}](${SITE_URL}${niche.path}): ${niche.intro}`)
     .join("\n");
 
@@ -40,6 +40,9 @@ Novaire Studio trabaja con arquitectos, inmobiliarias, turismo y agencias de via
 - [Inicio](${SITE_URL}/): qué hace Novaire Studio, servicios, proyectos y preguntas frecuentes.
 ${pages}
 - [Agendar una reunión](${SITE_URL}/agendar): reservá una reunión gratuita de 30 minutos.
+
+## Idiomas
+El sitio está en español (${SITE_URL}/), inglés (${SITE_URL}/en) y portugués (${SITE_URL}/pt).
 
 ## Zonas de atención
 

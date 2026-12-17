@@ -3,7 +3,13 @@ import { Reveal } from "@/components/common/reveal";
 
 type Step = { title: string; text: string };
 
-export function ProcessBand({ steps }: { steps: Step[] }) {
+export function ProcessBand({
+  steps,
+  word,
+}: {
+  steps: Step[];
+  word: string;
+}) {
   return (
     <section className="card-section card-ink text-[#f3efe8]">
       <Container>
@@ -35,7 +41,7 @@ export function ProcessBand({ steps }: { steps: Step[] }) {
               aria-hidden="true"
               className="font-impact vertical-word block text-[3.25rem] leading-none text-accent sm:text-[5rem]"
             >
-              Proceso
+              {word}
             </span>
           </Reveal>
         </div>

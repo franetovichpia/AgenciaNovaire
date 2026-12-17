@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   const now = argentinaNow();
 
   if (!datePattern.test(date) || !isWeekday(date) || date < now.date) {
-    return Response.json({ error: "La fecha seleccionada no está disponible." }, { status: 400 });
+    return Response.json({ error: "La fecha seleccionada no está disponible.", code: "date_unavailable" }, { status: 400 });
   }
 
   try {
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error loading appointments", error);
     return Response.json(
-      { error: "No pudimos consultar los horarios. Intentá nuevamente." },
+      { error: "No pudimos consultar los horarios. Intentá nuevamente.", code: "load_failed" },
       { status: 500 },
     );
   }
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       date < now.date ||
       (date === now.date && time <= now.time)
     ) {
-      return Response.json({ error: "Revisá los datos y el horario elegido." }, { status: 400 });
+      return Response.json({ error: "Revisá los datos y el horario elegido.", code: "invalid" }, { status: 400 });
     }
 
     const supabase = createSupabaseAdmin();
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
 
     if (error?.code === "23505") {
       return Response.json(
-        { error: "Ese horario acaba de reservarse. Elegí otro disponible." },
+        { error: "Ese horario acaba de reservarse. Elegí otro disponible.", code: "slot_taken" },
         { status: 409 },
       );
     }
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Error creating appointment", error);
     return Response.json(
-      { error: "No pudimos registrar la reunión. Intentá nuevamente." },
+      { error: "No pudimos registrar la reunión. Intentá nuevamente.", code: "save_failed" },
       { status: 500 },
     );
   }

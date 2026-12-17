@@ -1,3 +1,8 @@
+import type { Locale } from "@/i18n/config";
+
+import { zonePagesEn } from "./zones.en";
+import { zonePagesPt } from "./zones.pt";
+
 export type ZoneGroup = {
   title: string;
   text: string;
@@ -20,6 +25,7 @@ export type ZonePage = {
   whatsappText: string;
 };
 
+/** Versión en español (también se usa para los datos estructurados y el llms.txt). */
 export const zonePages: ZonePage[] = [
   {
     slug: "buenos-aires",
@@ -155,8 +161,18 @@ export const zonePages: ZonePage[] = [
   },
 ];
 
-export function getZonePage(slug: string) {
-  const page = zonePages.find((item) => item.slug === slug);
+const zonePagesByLocale: Record<Locale, ZonePage[]> = {
+  es: zonePages,
+  en: zonePagesEn,
+  pt: zonePagesPt,
+};
+
+export function getZonePages(locale: Locale): ZonePage[] {
+  return zonePagesByLocale[locale];
+}
+
+export function getZonePage(locale: Locale, slug: string): ZonePage {
+  const page = zonePagesByLocale[locale].find((item) => item.slug === slug);
   if (!page) throw new Error(`Zone page not found: ${slug}`);
   return page;
 }

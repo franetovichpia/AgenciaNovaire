@@ -8,13 +8,11 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
 import { ProjectModal } from "@/components/projects/project-modal";
-import { projects as allProjects, type Project } from "@/data/site";
+import type { Project } from "@/data/projects";
+import { fill } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/es";
 
-// Destacados primero, después el resto en el orden de data/site.ts.
-const projects = [
-  ...allProjects.filter((project) => project.featured),
-  ...allProjects.filter((project) => !project.featured),
-];
+type ProjectsT = Dictionary["projects"];
 
 const AUTOPLAY_MS = 5500;
 
@@ -22,7 +20,21 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export function Projects() {
+export function Projects({
+  t,
+  modal,
+  projects: allProjects,
+}: {
+  t: ProjectsT;
+  modal: Dictionary["modal"];
+  projects: Project[];
+}) {
+  // Destacados primero, después el resto en el orden de data/projects.ts.
+  const projects = [
+    ...allProjects.filter((project) => project.featured),
+    ...allProjects.filter((project) => !project.featured),
+  ];
+
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
@@ -35,7 +47,7 @@ export function Projects() {
       AUTOPLAY_MS,
     );
     return () => window.clearTimeout(id);
-  }, [active, paused, openProject]);
+  }, [active, paused, openProject, projects.length]);
 
   if (projects.length === 0) return null;
 
@@ -49,19 +61,17 @@ export function Projects() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-                Proyectos · {pad(projects.length)}
+                {t.eyebrow} · {pad(projects.length)}
               </span>
               <h2 className="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">
-                Trabajos <span className="italic">seleccionados.</span>
+                {t.title} <span className="italic">{t.titleAccent}</span>
               </h2>
             </div>
 
             <p className="max-w-sm text-sm leading-7 text-muted-foreground">
-              Sitios reales, publicados y funcionando.{" "}
-              <span className="hidden lg:inline">
-                Pasá el cursor por cada uno para conocerlo.
-              </span>
-              <span className="lg:hidden">Deslizá para ver cada uno.</span>
+              {t.body}{" "}
+              <span className="hidden lg:inline">{t.hintDesktop}</span>
+              <span className="lg:hidden">{t.hintMobile}</span>
             </p>
           </div>
         </Reveal>
@@ -80,6 +90,7 @@ export function Projects() {
                 isActive={index === active}
                 total={projects.length}
                 paused={paused}
+                t={t}
                 onActivate={() => {
                   setActive(index);
                   setPaused(true);
@@ -91,12 +102,13 @@ export function Projects() {
         </Reveal>
 
         {/* Celular y tablet: carrusel con scroll */}
-        <MobileCarousel projects={projects} onOpen={setOpenProject} />
+        <MobileCarousel projects={projects} onOpen={setOpenProject} t={t} />
       </Container>
 
       <ProjectModal
         project={openProject}
         onClose={() => setOpenProject(null)}
+        t={modal}
       />
     </section>
   );
@@ -108,6 +120,7 @@ function DesktopCard({
   isActive,
   total,
   paused,
+  t,
   onActivate,
   onOpen,
 }: {
@@ -115,6 +128,7 @@ function DesktopCard({
   index: number;
   isActive: boolean;
   total: number;
+  t: ProjectsT;
   paused: boolean;
   onActivate: () => void;
   onOpen: () => void;
@@ -136,7 +150,7 @@ function DesktopCard({
       ref={ref}
       role="button"
       tabIndex={0}
-      aria-label={isActive ? `Ver ${project.title}` : `Mostrar ${project.title}`}
+      aria-label={fill(isActive ? t.open : t.show, { title: project.title })}
       aria-expanded={isActive}
       onMouseEnter={onActivate}
       onFocus={onActivate}
@@ -166,7 +180,7 @@ function DesktopCard({
         {project.images[0] ? (
           <Image
             src={project.images[0]}
-            alt={`Mockup de ${project.title}`}
+            alt={fill(t.mockupOf, { title: project.title })}
             fill
             sizes="(min-width:1024px) 60vw, 100vw"
             className={`object-cover transition duration-700 ${
@@ -234,7 +248,7 @@ function DesktopCard({
                 }}
                 className="rounded-full bg-[#f7f6f2] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0a0a0a] transition hover:bg-white"
               >
-                Ver proyecto
+                {t.view}
               </button>
 
               {project.url ? (
@@ -245,7 +259,7 @@ function DesktopCard({
                   onClick={(event) => event.stopPropagation()}
                   className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-white/10"
                 >
-                  Visitar sitio
+                  {t.visit}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               ) : null}
@@ -274,9 +288,11 @@ function DesktopCard({
 function MobileCarousel({
   projects,
   onOpen,
+  t,
 }: {
   projects: Project[];
   onOpen: (project: Project) => void;
+  t: ProjectsT;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -305,7 +321,7 @@ function MobileCarousel({
             <button
               type="button"
               onClick={() => onOpen(project)}
-              aria-label={`Ver ${project.title}`}
+              aria-label={fill(t.open, { title: project.title })}
               className={`relative block aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-[#0a0a0a] transition duration-500 ${
                 index === current ? "scale-100" : "scale-[0.94] opacity-70"
               }`}
@@ -313,7 +329,7 @@ function MobileCarousel({
               {project.images[0] ? (
                 <Image
                   src={project.images[0]}
-                  alt={`Mockup de ${project.title}`}
+                  alt={fill(t.mockupOf, { title: project.title })}
                   fill
                   sizes="(min-width:640px) 60vw, 82vw"
                   className="object-cover"
@@ -340,7 +356,7 @@ function MobileCarousel({
                 onClick={() => onOpen(project)}
                 className="underline underline-offset-4"
               >
-                Ver proyecto
+                {t.view}
               </button>
               {project.url ? (
                 <a
@@ -349,7 +365,7 @@ function MobileCarousel({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-muted-foreground"
                 >
-                  Visitar sitio <ArrowUpRight className="h-3.5 w-3.5" />
+                  {t.visit} <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               ) : null}
             </div>
