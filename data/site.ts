@@ -187,4 +187,26 @@ export const projects: Project[] = [
     tint: "from-[#1e2a33] via-[#121a20] to-[#080c10]",
     whatsappName: "Alba Hotel & Spa",
   },
+  {
+    slug: "balance-contadores",
+    title: "Balance",
+    url: "https://balance-contadores-landing.vercel.app/",
+    category: "Landing page · Estudio contable",
+    label: "Landing page",
+    summary:
+      "Landing para un estudio contable que explica impuestos, sueldos y balances en simple, con una ilustración 3D animada.",
+    description:
+      "Landing page para Balance, estudio contable para emprendedores, pymes y profesionales. Abre con el mensaje «Tus números en orden. Tu negocio, creciendo.» junto a un gráfico 3D animado con monedas e indicadores como IVA, monotributo y sueldos. Explica los servicios sin tecnicismos y lleva al visitante a agendar una consulta en un clic.",
+    highlights: [
+      "Ilustración 3D animada",
+      "Servicios explicados en simple",
+      "Agenda de consultas",
+    ],
+    images: [
+      "/projects/balance-contadores/notebook.jpg",
+      "/projects/balance-contadores/mobile.jpg",
+    ],
+    tint: "from-[#0b2a3a] via-[#081c27] to-[#041018]",
+    whatsappName: "una landing como la de Balance, el estudio contable",
+  },
 ];
