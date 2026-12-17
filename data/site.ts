@@ -209,4 +209,26 @@ export const projects: Project[] = [
     tint: "from-[#0b2a3a] via-[#081c27] to-[#041018]",
     whatsappName: "una landing como la de Balance, el estudio contable",
   },
+  {
+    slug: "surftrips",
+    title: "Surf Trips",
+    url: "https://surftrips-green.vercel.app/",
+    category: "Landing page · Viajes de surf",
+    label: "Landing page",
+    summary:
+      "Landing para viajes de surf en grupo, con destinos que se filtran por nivel y consulta directa.",
+    description:
+      "Landing page para Surf Trips, viajes de surf en grupo. Abre con el mar a pantalla completa y el mensaje «Tu próxima ola está más lejos de lo que pensás», y lleva a una sección de destinos (Bali, Sri Lanka, Costa atlántica de Europa y más) que se filtra por nivel: principiante, intermedio o avanzado. Cada destino muestra temporada, duración y precio, con consulta a un clic.",
+    highlights: [
+      "Destinos filtrables por nivel",
+      "Portada con el mar a pantalla completa",
+      "Consulta a un clic",
+    ],
+    images: [
+      "/projects/surftrips/portada.jpg",
+      "/projects/surftrips/destinos.jpg",
+    ],
+    tint: "from-[#1b2c33] via-[#111b20] to-[#080d10]",
+    whatsappName: "una landing como la de Surf Trips",
+  },
 ];
