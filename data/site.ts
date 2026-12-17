@@ -100,6 +100,28 @@ export const projects: Project[] = [
     whatsappName: "un sitio como el de Diorella Fortunati",
   },
   {
+    slug: "nuevas-formas-de",
+    title: "Nuevas Formas De...",
+    url: "https://www.nuevasformasde.com.ar/",
+    category: "Sitio web · Comunidad y eventos",
+    label: "Sitio autogestionable",
+    summary:
+      "Sitio para una comunidad de proyectos integrativos, con calendario de eventos, entrevistas y contenido que se actualiza sin desarrollador.",
+    description:
+      "Sitio web para Nuevas Formas De..., el espacio comunitario impulsado por Emiliano Gabriel Rossotti. Presenta al equipo, las actividades y las entrevistas, y suma un calendario interactivo que separa los próximos encuentros de los eventos realizados, cada uno con fecha, lugar y detalle. El contenido se autogestiona, así que la comunidad publica eventos y entrevistas nuevas por su cuenta.",
+    highlights: [
+      "Calendario de eventos",
+      "Entrevistas autogestionables",
+      "Acceso para miembros",
+    ],
+    images: [
+      "/projects/nuevas-formas-de/inicio.jpg",
+      "/projects/nuevas-formas-de/eventos.jpg",
+    ],
+    tint: "from-[#0b3550] via-[#0a2436] to-[#06141e]",
+    whatsappName: "un sitio como el de Nuevas Formas De",
+  },
+  {
     slug: "arqstudio",
     title: "ArqStudio",
     category: "Sitio web · Estudio de arquitectura",
