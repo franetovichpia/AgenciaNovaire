@@ -34,10 +34,8 @@
       TIPOGRAFÍA
   =========================== */
 
-  --font-display: var(--font-serif);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-evolve: var(--font-evolve);
+  /* Las fuentes las define next/font en <body> (--font-serif, --font-sans, --font-evolve).
+     No se redeclaran acá: una variable que se referencia a sí misma queda inválida. */
 
   /* ===========================
       BORDES
@@ -101,10 +99,10 @@
 
   --radius-xl: var(--radius);
 
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-evolve: var(--font-evolve);
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-evolve: var(--font-evolve), system-ui, sans-serif;
 }
 
 /* ===========================
@@ -154,7 +152,7 @@ h4,
 h5,
 h6,
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--font-serif), Georgia, serif;
   letter-spacing: -0.02em;
 }
 
@@ -350,7 +348,7 @@ select {
 =========================== */
 
 .font-impact {
-  font-family: var(--font-display);
+  font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
   font-style: italic;
   letter-spacing: -0.03em;
@@ -395,7 +393,8 @@ select {
 .card-section {
   margin: 0.5rem;
   border-radius: 1.75rem;
-  overflow: hidden;
+  /* clip (y no hidden) recorta igual las esquinas pero deja funcionar position: sticky */
+  overflow: clip;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent);
 }
 
@@ -439,14 +438,11 @@ select {
   box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.25);
 }
 
-/* Frase resaltada: cursiva serif subrayada, sin color (estilo editorial del logo) */
+/* Frase resaltada: cursiva serif negrita, sin color (estilo editorial del logo) */
 .hl {
   font-family: var(--font-serif), serif;
   font-style: italic;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
 }
 
 .card-ink .hl {

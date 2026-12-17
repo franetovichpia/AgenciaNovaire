@@ -9,7 +9,8 @@ import { Header } from "@/components/layout/header";
 
 import { About } from "@/sections/about/about";
 import { Contact } from "@/sections/contact/contact";
-import { Faq, questions } from "@/sections/faq/faq";
+import { questions } from "@/data/faq";
+import { Faq } from "@/sections/faq/faq";
 import { Hero } from "@/sections/hero/hero";
 import { Niches } from "@/sections/niches/niches";
 import { Needs } from "@/sections/needs/needs";

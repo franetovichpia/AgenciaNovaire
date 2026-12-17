@@ -1,96 +1,268 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowUpRight, MessageCircle, Plus } from "lucide-react";
+
 import { Container } from "@/components/common/container";
 import { Reveal } from "@/components/common/reveal";
-import { SectionHeading } from "@/components/common/section-heading";
+import { questions } from "@/data/faq";
+import { siteConfig } from "@/data/site";
 
-export const questions = [
-  {
-    question: "¿Qué es Novaire Studio?",
-    answer:
-      "Novaire Studio es un estudio de diseño y desarrollo web de Argentina. Hace páginas web a medida, tiendas online, sistemas de gestión, reservas de turnos online y automatizaciones para profesionales y empresas.",
-  },
-  {
-    question: "¿Para qué rubros trabajan?",
-    answer:
-      "Para arquitectos, inmobiliarias, turismo y agencias de viajes, centros de estética, academias y cursos, y concesionarias de autos. También trabajamos con otros profesionales y emprendimientos.",
-  },
-  {
-    question: "¿La primera reunión tiene costo?",
-    answer:
-      "No. La primera reunión es gratuita, dura 30 minutos y no tiene compromiso. Se agenda desde la página de reuniones del sitio.",
-  },
-  {
-    question: "¿Cuánto tarda un proyecto?",
-    answer:
-      "Depende del alcance. Una landing page puede desarrollarse en pocas semanas, mientras que un sistema de gestión o una aplicación requiere más tiempo de análisis, diseño y desarrollo.",
-  },
-  {
-    question: "¿Trabajan con proyectos personalizados?",
-    answer:
-      "Sí. Cada propuesta se adapta a las necesidades, objetivos y presupuesto del proyecto. No utilizamos una única solución para todos los negocios.",
-  },
-  {
-    question: "¿Puedo solicitar solo diseño o solo desarrollo?",
-    answer:
-      "Sí. Podemos trabajar en el proceso completo o participar únicamente en una etapa específica, según lo que necesite el proyecto.",
-  },
-  {
-    question: "¿Incluyen diseño responsive?",
-    answer:
-      "Sí. Todos los sitios y sistemas se diseñan para funcionar correctamente en computadoras, tablets y dispositivos móviles.",
-  },
-  {
-    question: "¿Ofrecen mantenimiento?",
-    answer:
-      "Sí. Podemos acordar soporte, mejoras, actualizaciones y mantenimiento luego de la entrega inicial.",
-  },
-  {
-    question: "¿Cómo se inicia un proyecto?",
-    answer:
-      "El primer paso es una conversación para conocer la idea. Luego preparamos una propuesta con alcance, etapas, tiempos y presupuesto.",
-  },
-];
+function pad(n: number) {
+  return String(n).padStart(2, "0");
+}
 
 export function Faq() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const [open, setOpen] = useState<number | null>(0);
+  const [inView, setInView] = useState(0);
+
+  // Progreso de lectura de la lista: mueve la barra y el "?" de fondo.
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 70%", "end 60%"],
+  });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.3,
+  });
+  const { scrollYProgress: sectionProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const markY = useTransform(sectionProgress, [0, 1], [120, -160]);
+  const markRotate = useTransform(sectionProgress, [0, 1], [-8, 10]);
+
+  // Qué pregunta está a la altura de la mitad de la pantalla.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const index = Number(
+              (entry.target as HTMLElement).dataset.index ?? 0,
+            );
+            setInView(index);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+
+    itemRefs.current.forEach((item) => item && observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  function toggle(index: number) {
+    setOpen((current) => (current === index ? null : index));
+    setInView(index);
+  }
+
+  const whatsappHref = `${siteConfig.whatsapp}?text=${encodeURIComponent(
+    "Hola! Tengo una consulta sobre Novaire Studio...",
+  )}`;
+
   return (
-    <section id="faq" className="card-section bg-background py-16 sm:py-24">
+    <section
+      id="faq"
+      ref={sectionRef}
+      className="card-section relative bg-background py-16 sm:py-24"
+    >
+      {/* Signo de pregunta gigante con paralaje */}
+      <motion.span
+        aria-hidden="true"
+        style={{ y: markY, rotate: markRotate }}
+        className="pointer-events-none absolute -left-6 top-10 hidden select-none font-display text-[26rem] italic leading-none text-foreground/[0.035] lg:block"
+      >
+        ?
+      </motion.span>
+
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-          <Reveal direction="left">
-            <SectionHeading
-              eyebrow="Preguntas frecuentes"
-              title="Información clara antes de comenzar."
-              description="Estas son algunas de las dudas más comunes sobre nuestra forma de trabajo."
-            />
-          </Reveal>
+        <div className="relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          {/* Columna izquierda: acompaña el scroll */}
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Reveal direction="left">
+              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+                Preguntas frecuentes
+              </span>
 
-          <Reveal
-            direction="right"
-            className="divide-y divide-border border-y border-border"
-          >
-            {questions.map((item, index) => (
-              <details key={item.question} className="group py-7">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-                  <div className="flex items-center gap-5">
-                    <span className="text-xs text-primary">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+              <h2 className="mt-5 font-display text-5xl sm:text-6xl">
+                Información clara{" "}
+                <span className="italic">antes de empezar.</span>
+              </h2>
 
-                    <h3 className="text-lg font-semibold">{item.question}</h3>
+              <p className="mt-6 max-w-md text-base leading-8 text-muted-foreground">
+                Las dudas más comunes sobre cómo trabajamos, los tiempos y lo
+                que incluye cada proyecto.
+              </p>
+
+              {/* Contador dinámico de la pregunta en pantalla */}
+              <div className="mt-12 hidden lg:block">
+                <div className="flex items-end gap-3">
+                  <div className="relative h-[5.5rem] overflow-hidden">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={inView}
+                        initial={{ y: "100%", opacity: 0 }}
+                        animate={{ y: "0%", opacity: 1 }}
+                        exit={{ y: "-100%", opacity: 0 }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                        className="block font-display text-[5.5rem] italic leading-none"
+                      >
+                        {pad(inView + 1)}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
-
-                  <span className="text-2xl font-light transition-transform group-open:rotate-45">
-                    +
+                  <span className="pb-3 text-sm tracking-[0.2em] text-muted-foreground">
+                    / {pad(questions.length)}
                   </span>
-                </summary>
+                </div>
 
-                <p className="ml-10 mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </Reveal>
+                <div className="relative mt-4 h-6 overflow-hidden">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.p
+                      key={inView}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="truncate text-sm text-muted-foreground"
+                    >
+                      {questions[inView]?.question}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+
+                <div className="mt-5 h-px w-full max-w-md bg-border">
+                  <motion.div
+                    style={{ scaleX: progress }}
+                    className="h-px origin-left bg-foreground"
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Columna derecha: acordeón */}
+          <div ref={listRef} className="border-t border-border">
+            {questions.map((item, index) => {
+              const isOpen = open === index;
+              const isFocus = inView === index || isOpen;
+
+              return (
+                <div
+                  key={item.question}
+                  ref={(node) => {
+                    itemRefs.current[index] = node;
+                  }}
+                  data-index={index}
+                  className={`border-b border-border transition-opacity duration-500 lg:hover:opacity-100 ${
+                    isFocus ? "opacity-100" : "lg:opacity-45"
+                  }`}
+                >
+                  <h3>
+                    <button
+                      type="button"
+                      onClick={() => toggle(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
+                      id={`faq-question-${index}`}
+                      className="group flex w-full items-center gap-5 py-7 text-left sm:gap-7 lg:py-9"
+                    >
+                      <span className="w-6 shrink-0 text-xs tracking-[0.15em] text-muted-foreground">
+                        {pad(index + 1)}
+                      </span>
+
+                      <span className="flex-1 font-display text-xl leading-snug tracking-[-0.02em] transition-transform duration-500 group-hover:translate-x-1 sm:text-2xl">
+                        {item.question}
+                      </span>
+
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
+                          isOpen
+                            ? "rotate-45 border-foreground bg-foreground text-background"
+                            : "border-border group-hover:border-foreground"
+                        }`}
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </button>
+                  </h3>
+
+                  {/* La respuesta queda siempre en el HTML (bueno para SEO); solo se anima la altura */}
+                  <motion.div
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
+                    initial={false}
+                    animate={{
+                      height: isOpen ? "auto" : 0,
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="max-w-2xl pb-8 pl-11 text-base leading-8 text-muted-foreground sm:pl-[3.25rem]">
+                      {item.answer}
+                    </p>
+                  </motion.div>
+                </div>
+              );
+            })}
+
+            <div className="mt-12">
+              <HelpCard whatsappHref={whatsappHref} />
+            </div>
+          </div>
         </div>
       </Container>
     </section>
+  );
+}
+
+function HelpCard({ whatsappHref }: { whatsappHref: string }) {
+  return (
+    <div className="card-ink flex flex-col gap-6 rounded-[1.75rem] p-7 sm:p-9">
+      <div>
+        <p className="font-display text-2xl leading-tight">
+          ¿Te quedó <span className="italic">alguna duda?</span>
+        </p>
+        <p className="mt-3 max-w-sm text-sm leading-7 text-white/60">
+          Escribinos y te respondemos personalmente, o agendá una primera
+          reunión gratuita de 30 minutos.
+        </p>
+      </div>
+
+      <div className="flex shrink-0 flex-wrap gap-3">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#f7f6f2] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0a] transition hover:bg-white"
+        >
+          <MessageCircle className="h-4 w-4" />
+          WhatsApp
+        </a>
+        <Link
+          href="/agendar"
+          className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10"
+        >
+          Agendar reunión
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </div>
   );
 }
